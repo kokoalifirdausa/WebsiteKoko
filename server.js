@@ -19,7 +19,7 @@ const MAX_BODY = 20 * 1024;                 // 20 KB untuk request biasa
 // Lokal: upload base64 sampai 25 MB. Vercel: batas body function 4,5 MB (file besar lewat client upload).
 const MAX_UPLOAD_BODY = IS_VERCEL ? 4 * 1024 * 1024 : 25 * 1024 * 1024;
 const SESSION_MS = 8 * 3600 * 1000;         // Sesi admin 8 jam
-const COOKIE_FLAGS = IS_VERCEL ? '; Secure' : '';
+const cookieFlags = req => (IS_VERCEL || req.headers['x-forwarded-proto'] === 'https') ? '; Secure' : '';
 
 // Layanan eksternal (hanya dipakai di Vercel)
 let redis = null, blob = null, blobClient = null;
@@ -180,7 +180,12 @@ function readJson(req, limit = MAX_BODY) {
       else chunks.push(c);
     });
     req.on('end', () => {
-      if (tooBig) return reject(httpErr(413, `Ukuran file terlalu besar (maksimal ${Math.floor(limit / 1048576)} MB)`));
+      if (tooBig) {
+        const maxLabel = limit >= 1048576
+          ? `${Math.floor(limit / 1048576)} MB`
+          : `${Math.ceil(limit / 1024)} KB`;
+        return reject(httpErr(413, `Ukuran data terlalu besar (maksimal ${maxLabel})`));
+      }
       if (!chunks.length) return resolve({});
       try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); }
       catch (_) { reject(httpErr(400, 'Format JSON tidak valid')); }
@@ -247,8 +252,11 @@ async function removeUploadedFile(relPath) {
   if (!relPath) return;
   if (/^https?:\/\//i.test(relPath)) {
     // Hanya hapus file milik Vercel Blob; link Google Drive dibiarkan
-    if (IS_VERCEL && relPath.includes('.blob.vercel-storage.com')) {
-      try { await blob.del(relPath); } catch (_) {}
+    if (IS_VERCEL) {
+      try {
+        const { hostname } = new URL(relPath);
+        if (hostname.endsWith('.blob.vercel-storage.com')) await blob.del(relPath);
+      } catch (_) {}
     }
     return;
   }
@@ -257,6 +265,69 @@ async function removeUploadedFile(relPath) {
   if (full.startsWith(UPLOAD_DIR + path.sep)) {
     try { fs.unlinkSync(full); } catch (_) {}
   }
+}
+
+const OLIM_TOPICS = ['teobil', 'aljabar', 'geo', 'kombin', 'problem-solving'];
+const KULIAH_JENIS = ['buku', 'ppt', 'soal', 'exercise'];
+const KULIAH_SEMS = ['1', '2', '3', '4', '5', '6', '7', '8', 'luar'];
+
+async function resolveItemPayload(b, existing = null) {
+  const section = clean(b.section, 20);
+  if (!['olimpiade', 'kuliah'].includes(section)) throw httpErr(400, 'Bagian halaman tidak valid');
+
+  const title = clean(b.title, 150);
+  if (!title) throw httpErr(400, 'Judul wajib diisi');
+
+  const topic = section === 'olimpiade' ? clean(b.topic, 30) : '';
+  if (section === 'olimpiade' && !OLIM_TOPICS.includes(topic)) {
+    throw httpErr(400, 'Topik Olimpiade tidak valid');
+  }
+
+  const sem = section === 'kuliah' ? clean(b.sem, 10) : '';
+  const jenis = section === 'kuliah' ? clean(b.jenis, 20) : '';
+  const subject = section === 'kuliah' ? clean(b.subject, 100) : '';
+  if (section === 'kuliah') {
+    if (!KULIAH_SEMS.includes(sem)) throw httpErr(400, 'Semester tidak valid');
+    if (!KULIAH_JENIS.includes(jenis)) throw httpErr(400, 'Jenis file tidak valid');
+  }
+
+  let fileUrl = existing ? existing.fileUrl : '';
+  if (b.fileBlobUrl) {
+    if (!isBlobUrl(b.fileBlobUrl)) throw httpErr(400, 'URL file tidak valid');
+    fileUrl = clean(b.fileBlobUrl, 500);
+  } else if (b.fileData) {
+    fileUrl = await saveBase64File(b.fileData, ['.pdf', '.ppt', '.pptx', '.zip'], 'doc');
+  } else if (clean(b.externalUrl, 500)) {
+    const link = clean(b.externalUrl, 500);
+    if (!/^https?:\/\//i.test(link)) {
+      throw httpErr(400, 'Link eksternal harus diawali http:// atau https://');
+    }
+    fileUrl = link;
+  }
+  if (!fileUrl) throw httpErr(400, 'Wajib mengunggah file atau mengisi link Google Drive');
+
+  let coverUrl = existing ? existing.coverUrl : '';
+  if (b.coverBlobUrl) {
+    if (!isBlobUrl(b.coverBlobUrl)) throw httpErr(400, 'URL sampul tidak valid');
+    coverUrl = clean(b.coverBlobUrl, 500);
+  } else if (b.coverData) {
+    coverUrl = await saveBase64File(b.coverData, ['.jpg', '.png', '.webp'], 'cov');
+  } else if (existing && b.removeCover === true) {
+    coverUrl = '';
+  }
+
+  return {
+    section,
+    topic,
+    sem,
+    jenis,
+    subject,
+    title,
+    author: clean(b.author, 150),
+    badge: clean(b.badge, 12) || title.slice(0, 4).toUpperCase(),
+    fileUrl,
+    coverUrl
+  };
 }
 
 // URL Blob publik yang sah (hasil client upload)
@@ -285,7 +356,7 @@ async function handleApi(req, res, url) {
     const b = await readJson(req);
     if (!checkPw(b.password ?? '')) throw httpErr(401, 'Password salah');
     const sid = signSession(Date.now() + SESSION_MS);
-    return send(res, 200, { ok: true }, { 'Set-Cookie': `sid=${sid}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_MS / 1000}${COOKIE_FLAGS}` });
+    return send(res, 200, { ok: true }, { 'Set-Cookie': `sid=${sid}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_MS / 1000}${cookieFlags(req)}` });
   }
 
   // --- Token upload langsung browser -> Vercel Blob ---
@@ -299,6 +370,8 @@ async function handleApi(req, res, url) {
       if (!verifySession(parseCookies(req.headers.cookie).sid) || !sameOrigin(req)) {
         throw httpErr(401, 'Belum login');
       }
+    } else if (body.type !== 'blob.upload-completed') {
+      throw httpErr(400, 'Tipe permintaan Blob tidak valid');
     }
     let json;
     try {
@@ -336,7 +409,7 @@ async function handleApi(req, res, url) {
 
     if (p === '/api/admin/me' && m === 'GET') return send(res, 200, { ok: true });
     if (p === '/api/admin/logout' && m === 'POST') {
-      return send(res, 200, { ok: true }, { 'Set-Cookie': `sid=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${COOKIE_FLAGS}` });
+      return send(res, 200, { ok: true }, { 'Set-Cookie': `sid=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${cookieFlags(req)}` });
     }
 
     // Ambil semua item di panel admin
@@ -347,59 +420,8 @@ async function handleApi(req, res, url) {
     // Tambah / upload materi baru
     if (p === '/api/admin/items' && m === 'POST') {
       const b = await readJson(req, MAX_UPLOAD_BODY);
-      const section = clean(b.section, 20); // 'olimpiade' | 'kuliah'
-      if (!['olimpiade', 'kuliah'].includes(section)) throw httpErr(400, 'Bagian halaman tidak valid');
-
-      const title = clean(b.title, 150);
-      if (!title) throw httpErr(400, 'Judul wajib diisi');
-
-      const author = clean(b.author, 150);
-      const badge = clean(b.badge, 12) || title.slice(0, 4).toUpperCase();
-
-      // Kategori khusus Olimpiade atau Kuliah
-      const topic = clean(b.topic, 30);      // teobil, aljabar, geo, kombin, problem-solving
-      const sem = clean(b.sem, 10);          // 1, 2, 3, ..., luar
-      const jenis = clean(b.jenis, 20);      // buku, ppt, soal, exercise
-      const subject = clean(b.subject, 100); // Mata kuliah (mis. Kalkulus 1)
-
-      // File utama: URL Blob (client upload) ATAU base64 ATAU link eksternal
-      let fileUrl = '';
-      if (b.fileBlobUrl) {
-        if (!isBlobUrl(b.fileBlobUrl)) throw httpErr(400, 'URL file tidak valid');
-        fileUrl = clean(b.fileBlobUrl, 500);
-      } else if (b.fileData) {
-        fileUrl = await saveBase64File(b.fileData, ['.pdf', '.ppt', '.pptx', '.zip'], 'doc');
-      } else {
-        fileUrl = clean(b.externalUrl, 500);
-        if (fileUrl && !/^https?:\/\//i.test(fileUrl)) {
-          throw httpErr(400, 'Link eksternal harus diawali http:// atau https://');
-        }
-      }
-      if (!fileUrl) throw httpErr(400, 'Wajib mengunggah file atau mengisi link Google Drive');
-
-      // Gambar sampul (opsional)
-      let coverUrl = '';
-      if (b.coverBlobUrl) {
-        if (!isBlobUrl(b.coverBlobUrl)) throw httpErr(400, 'URL sampul tidak valid');
-        coverUrl = clean(b.coverBlobUrl, 500);
-      } else if (b.coverData) {
-        coverUrl = await saveBase64File(b.coverData, ['.jpg', '.png', '.webp'], 'cov');
-      }
-
-      const item = {
-        id: db.nextId++,
-        section,
-        topic,
-        sem,
-        jenis,
-        subject,
-        title,
-        author,
-        badge,
-        fileUrl,
-        coverUrl,
-        createdAt: new Date().toISOString()
-      };
+      const data = await resolveItemPayload(b);
+      const item = { id: db.nextId++, ...data, createdAt: new Date().toISOString() };
       db.items.push(item);
       await saveDb();
       return send(res, 201, { ok: true, item });
@@ -413,53 +435,15 @@ async function handleApi(req, res, url) {
       const it = db.items.find(x => x.id === id);
       if (!it) throw httpErr(404, 'Data tidak ditemukan');
       const b = await readJson(req, MAX_UPLOAD_BODY);
-
-      const section = clean(b.section, 20);
-      if (!['olimpiade', 'kuliah'].includes(section)) throw httpErr(400, 'Bagian halaman tidak valid');
-      const title = clean(b.title, 150);
-      if (!title) throw httpErr(400, 'Judul wajib diisi');
-
       const oldFile = it.fileUrl, oldCover = it.coverUrl;
-      let newFile = oldFile, newCover = oldCover;
+      const data = await resolveItemPayload(b, it);
 
-      // File utama: URL Blob > base64 > link eksternal baru > tetap yang lama
-      if (b.fileBlobUrl) {
-        if (!isBlobUrl(b.fileBlobUrl)) throw httpErr(400, 'URL file tidak valid');
-        newFile = clean(b.fileBlobUrl, 500);
-      } else if (b.fileData) {
-        newFile = await saveBase64File(b.fileData, ['.pdf', '.ppt', '.pptx', '.zip'], 'doc');
-      } else if (clean(b.externalUrl, 500)) {
-        const link = clean(b.externalUrl, 500);
-        if (!/^https?:\/\//i.test(link)) throw httpErr(400, 'Link eksternal harus diawali http:// atau https://');
-        newFile = link;
-      }
-
-      // Sampul: URL Blob > base64 > hapus sampul > tetap yang lama
-      if (b.coverBlobUrl) {
-        if (!isBlobUrl(b.coverBlobUrl)) throw httpErr(400, 'URL sampul tidak valid');
-        newCover = clean(b.coverBlobUrl, 500);
-      } else if (b.coverData) {
-        newCover = await saveBase64File(b.coverData, ['.jpg', '.png', '.webp'], 'cov');
-      } else if (b.removeCover === true) {
-        newCover = '';
-      }
-
-      it.section = section;
-      it.topic = clean(b.topic, 30);
-      it.sem = clean(b.sem, 10);
-      it.jenis = clean(b.jenis, 20);
-      it.subject = clean(b.subject, 100);
-      it.title = title;
-      it.author = clean(b.author, 150);
-      it.badge = clean(b.badge, 12) || title.slice(0, 4).toUpperCase();
-      it.fileUrl = newFile;
-      it.coverUrl = newCover;
-      it.updatedAt = new Date().toISOString();
+      Object.assign(it, data, { updatedAt: new Date().toISOString() });
       await saveDb();
 
       // Hapus file lama hanya setelah data baru tersimpan
-      if (newFile !== oldFile) await removeUploadedFile(oldFile);
-      if (newCover !== oldCover) await removeUploadedFile(oldCover);
+      if (it.fileUrl !== oldFile) await removeUploadedFile(oldFile);
+      if (it.coverUrl !== oldCover) await removeUploadedFile(oldCover);
       return send(res, 200, { ok: true, item: it });
     }
 
