@@ -40,9 +40,11 @@ if (IS_VERCEL) {
 const DB_KEY = 'koko:db';
 const normalizeDb = raw => ({
   nextId: (raw && raw.nextId) || 1,
-  items: raw && Array.isArray(raw.items) ? raw.items : []
+  items: raw && Array.isArray(raw.items) ? raw.items : [],
+  warmupNextId: (raw && raw.warmupNextId) || 1,
+  warmups: raw && Array.isArray(raw.warmups) ? raw.warmups : []
 });
-let db = { nextId: 1, items: [] };
+let db = { nextId: 1, items: [], warmupNextId: 1, warmups: [] };
 
 if (!IS_VERCEL) {
   try { db = normalizeDb(JSON.parse(fs.readFileSync(DB_FILE, 'utf8'))); }
@@ -147,16 +149,16 @@ function clean(s, max) {
 }
 const httpErr = (status, message) => Object.assign(new Error(message), { status });
 
-// CSP mengizinkan Disqus, font Google, dan Vercel Blob (upload langsung dari browser)
+// CSP mengizinkan Disqus, font Google, KaTeX (jsDelivr), dan Vercel Blob (upload langsung dari browser)
 const SEC_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'no-referrer-when-downgrade',
   'Permissions-Policy': 'unload=()',
   'Content-Security-Policy': "default-src 'self'; " +
-    "script-src 'self' 'unsafe-inline' https://*.disqus.com https://c.disquscdn.com https://d-code.liadm.com; " +
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://c.disquscdn.com; " +
-    "font-src 'self' https://fonts.gstatic.com https://c.disquscdn.com; " +
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.disqus.com https://c.disquscdn.com https://d-code.liadm.com; " +
+    "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://c.disquscdn.com; " +
+    "font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com https://c.disquscdn.com; " +
     "img-src 'self' data: https: http:; " +
     "connect-src 'self' https://*.disqus.com https://links.services.disqus.com https://vercel.com https://*.vercel-storage.com; " +
     "frame-src https://disqus.com https://*.disqus.com; " +
@@ -268,12 +270,13 @@ async function removeUploadedFile(relPath) {
 }
 
 const OLIM_TOPICS = ['teobil', 'aljabar', 'geo', 'kombin', 'problem-solving'];
+const LOMBA_LEVELS = ['smp', 'sma', 'mahasiswa', 'umum'];
 const KULIAH_JENIS = ['buku', 'ppt', 'soal', 'exercise'];
 const KULIAH_SEMS = ['1', '2', '3', '4', '5', '6', '7', '8', 'luar'];
 
 async function resolveItemPayload(b, existing = null) {
   const section = clean(b.section, 20);
-  if (!['olimpiade', 'kuliah'].includes(section)) throw httpErr(400, 'Bagian halaman tidak valid');
+  if (!['olimpiade', 'kuliah', 'lomba'].includes(section)) throw httpErr(400, 'Bagian halaman tidak valid');
 
   const title = clean(b.title, 150);
   if (!title) throw httpErr(400, 'Judul wajib diisi');
@@ -283,9 +286,33 @@ async function resolveItemPayload(b, existing = null) {
     throw httpErr(400, 'Topik Olimpiade tidak valid');
   }
 
+  const lombaLevel = section === 'lomba' ? clean(b.lombaLevel, 20) : '';
+  const lombaYear = section === 'lomba' ? clean(b.lombaYear, 20) : '';
+  if (section === 'lomba' && !LOMBA_LEVELS.includes(lombaLevel)) {
+    throw httpErr(400, 'Tingkat / jenjang soal lomba tidak valid');
+  }
+
+  let solutionUrl = (section === 'lomba' && existing) ? (existing.solutionUrl || '') : '';
+  if (section === 'lomba') {
+    if (b.solutionBlobUrl) {
+      if (!isBlobUrl(b.solutionBlobUrl)) throw httpErr(400, 'URL pembahasan tidak valid');
+      solutionUrl = clean(b.solutionBlobUrl, 500);
+    } else if (b.solutionData) {
+      solutionUrl = await saveBase64File(b.solutionData, ['.pdf', '.ppt', '.pptx', '.zip'], 'sol');
+    } else if (clean(b.solutionUrl, 500)) {
+      const sol = clean(b.solutionUrl, 500);
+      if (!/^https?:\/\//i.test(sol) && !(existing && sol === existing.solutionUrl)) {
+        throw httpErr(400, 'Link pembahasan harus diawali http:// atau https://');
+      }
+      solutionUrl = sol;
+    } else if (existing && b.removeSolution === true) {
+      solutionUrl = '';
+    }
+  }
+
   const sem = section === 'kuliah' ? clean(b.sem, 10) : '';
   const jenis = section === 'kuliah' ? clean(b.jenis, 20) : '';
-  const subject = section === 'kuliah' ? clean(b.subject, 100) : '';
+  const subject = (section === 'kuliah' || section === 'lomba') ? clean(b.subject, 100) : '';
   if (section === 'kuliah') {
     if (!KULIAH_SEMS.includes(sem)) throw httpErr(400, 'Semester tidak valid');
     if (!KULIAH_JENIS.includes(jenis)) throw httpErr(400, 'Jenis file tidak valid');
@@ -319,6 +346,9 @@ async function resolveItemPayload(b, existing = null) {
   return {
     section,
     topic,
+    lombaLevel,
+    lombaYear,
+    solutionUrl,
     sem,
     jenis,
     subject,
@@ -328,6 +358,18 @@ async function resolveItemPayload(b, existing = null) {
     fileUrl,
     coverUrl
   };
+}
+
+function resolveWarmupPayload(b) {
+  const topic = clean(b.topic, 60);
+  if (!topic) throw httpErr(400, 'Topik soal wajib diisi');
+  const question = clean(b.question, 1000);
+  if (!question) throw httpErr(400, 'Pertanyaan soal wajib diisi');
+  const rawAns = String(b.answer ?? '').trim().replace(/\s+/g, '').replace(',', '.');
+  const answer = Number(rawAns);
+  if (!rawAns || !Number.isFinite(answer)) throw httpErr(400, 'Jawaban harus berupa angka yang valid');
+  const solution = clean(b.solution, 2000);
+  return { topic, question, answer, solution };
 }
 
 // URL Blob publik yang sah (hasil client upload)
@@ -342,6 +384,11 @@ async function handleApi(req, res, url) {
   // --- Publik: ambil daftar materi / buku ---
   if (p === '/api/items' && m === 'GET') {
     return send(res, 200, { items: db.items });
+  }
+
+  // --- Publik: ambil daftar soal pemanasan ---
+  if (p === '/api/warmups' && m === 'GET') {
+    return send(res, 200, { warmups: db.warmups });
   }
 
   // --- Publik: info konfigurasi untuk halaman admin ---
@@ -429,13 +476,13 @@ async function handleApi(req, res, url) {
 
     let mt;
 
-    // Ubah data materi (judul, kategori, dan opsional ganti file / sampul)
+    // Ubah data materi (judul, kategori, dan opsional ganti file / sampul / pembahasan)
     if ((mt = p.match(/^\/api\/admin\/items\/(\d+)$/)) && m === 'PUT') {
       const id = Number(mt[1]);
       const it = db.items.find(x => x.id === id);
       if (!it) throw httpErr(404, 'Data tidak ditemukan');
       const b = await readJson(req, MAX_UPLOAD_BODY);
-      const oldFile = it.fileUrl, oldCover = it.coverUrl;
+      const oldFile = it.fileUrl, oldCover = it.coverUrl, oldSolution = it.solutionUrl;
       const data = await resolveItemPayload(b, it);
 
       Object.assign(it, data, { updatedAt: new Date().toISOString() });
@@ -444,6 +491,7 @@ async function handleApi(req, res, url) {
       // Hapus file lama hanya setelah data baru tersimpan
       if (it.fileUrl !== oldFile) await removeUploadedFile(oldFile);
       if (it.coverUrl !== oldCover) await removeUploadedFile(oldCover);
+      if (it.solutionUrl !== oldSolution) await removeUploadedFile(oldSolution);
       return send(res, 200, { ok: true, item: it });
     }
 
@@ -455,6 +503,41 @@ async function handleApi(req, res, url) {
       const [removed] = db.items.splice(idx, 1);
       await removeUploadedFile(removed.fileUrl);
       await removeUploadedFile(removed.coverUrl);
+      await removeUploadedFile(removed.solutionUrl);
+      await saveDb();
+      return send(res, 200, { ok: true });
+    }
+
+    // --- Soal Pemanasan (admin) ---
+    if (p === '/api/admin/warmups' && m === 'GET') {
+      return send(res, 200, { warmups: [...db.warmups].reverse() });
+    }
+
+    if (p === '/api/admin/warmups' && m === 'POST') {
+      const b = await readJson(req);
+      const data = resolveWarmupPayload(b);
+      const warmup = { id: db.warmupNextId++, ...data, createdAt: new Date().toISOString() };
+      db.warmups.push(warmup);
+      await saveDb();
+      return send(res, 201, { ok: true, warmup });
+    }
+
+    if ((mt = p.match(/^\/api\/admin\/warmups\/(\d+)$/)) && m === 'PUT') {
+      const id = Number(mt[1]);
+      const w = db.warmups.find(x => x.id === id);
+      if (!w) throw httpErr(404, 'Soal tidak ditemukan');
+      const b = await readJson(req);
+      const data = resolveWarmupPayload(b);
+      Object.assign(w, data, { updatedAt: new Date().toISOString() });
+      await saveDb();
+      return send(res, 200, { ok: true, warmup: w });
+    }
+
+    if ((mt = p.match(/^\/api\/admin\/warmups\/(\d+)$/)) && m === 'DELETE') {
+      const id = Number(mt[1]);
+      const idx = db.warmups.findIndex(x => x.id === id);
+      if (idx === -1) throw httpErr(404, 'Soal tidak ditemukan');
+      db.warmups.splice(idx, 1);
       await saveDb();
       return send(res, 200, { ok: true });
     }

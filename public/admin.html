@@ -3,137 +3,791 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Panel Admin - Koko's Homepage</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23fff'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <style>
   :root {
-    --bg: #f8fafc; --card: #ffffff; --text: #334155; --heading: #0f172a;
-    --muted: #64748b; --line: #e2e8f0; --link: #3fa2bd; --danger: #dc2626;
+    --bg: #eef3f9;
+    --bg-subtle: #e5ecf6;
+    --surface: rgba(255, 255, 255, 0.86);
+    --surface-solid: #ffffff;
+    --field: #f8fafd;
+    --text: #334155;
+    --heading: #0f172a;
+    --muted: #526277;
+    --line: rgba(148, 163, 184, 0.30);
+    --line-strong: rgba(100, 116, 139, 0.38);
+    --link: #0284c7;
+    --link-2: #6366f1;
+    --accent-soft: rgba(2, 132, 199, 0.11);
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --ok-line: rgba(21, 128, 61, 0.25);
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --danger-line: rgba(220, 38, 38, 0.26);
+    --warn: #b45309;
+    --dot-color: rgba(14, 165, 233, 0.15);
+    --specular: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -8px rgba(15, 23, 42, 0.09), 0 18px 40px -18px rgba(2, 132, 199, 0.12);
+    --shadow-btn: 0 6px 16px -4px rgba(2, 132, 199, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --header-h: 68px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
   }
+
   :root[data-theme="dark"] {
-    --bg: #121316; --card: #1a1b1f; --text: #cbd5e1; --heading: #f8fafc;
-    --muted: #94a3b8; --line: #2b2d35; --link: #62c0d8; --danger: #ef4444;
+    --bg: #0c0f17;
+    --bg-subtle: #141926;
+    --surface: rgba(22, 27, 40, 0.84);
+    --surface-solid: #161b28;
+    --field: #111622;
+    --text: #cbd5e1;
+    --heading: #f8fafc;
+    --muted: #94a3b8;
+    --line: rgba(148, 163, 184, 0.18);
+    --line-strong: rgba(148, 163, 184, 0.30);
+    --link: #38bdf8;
+    --link-2: #818cf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --ok: #4ade80;
+    --ok-bg: rgba(22, 163, 74, 0.18);
+    --ok-line: rgba(74, 222, 128, 0.30);
+    --danger: #f87171;
+    --danger-bg: rgba(220, 38, 38, 0.18);
+    --danger-line: rgba(248, 113, 113, 0.32);
+    --warn: #fbbf24;
+    --dot-color: rgba(148, 163, 184, 0.09);
+    --specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32), 0 14px 32px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --shadow-btn: 0 8px 20px -6px rgba(14, 165, 233, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.24);
   }
+
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+
   body {
     margin: 0;
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    font-size: 15.5px;
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.6;
     min-height: 100vh;
     background-color: var(--bg);
     background-image:
-      radial-gradient(circle at 15% 10%, rgba(63, 162, 189, 0.10) 0%, transparent 45%),
-      radial-gradient(circle at 85% 90%, rgba(123, 107, 224, 0.08) 0%, transparent 45%);
-    background-attachment: fixed;
+      radial-gradient(ellipse 65% 50% at 8% 0%, rgba(14, 165, 233, 0.16) 0%, transparent 60%),
+      radial-gradient(ellipse 55% 45% at 94% 12%, rgba(99, 102, 241, 0.15) 0%, transparent 60%),
+      radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
+    -webkit-font-smoothing: antialiased;
   }
+
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2.5px solid var(--link); outline-offset: 2px; }
+
+  /* ---------- Top Navigation ---------- */
   header {
-    background: color-mix(in srgb, var(--card) 85%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--surface-solid) 80%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 20;
   }
-  .nav { max-width: 960px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; gap: 16px; }
-  .brand { color: var(--muted); text-decoration: none; font-size: .95rem; }
-  .brand:hover { color: var(--link); }
-  .tabs { display: flex; gap: 8px; margin-left: 12px; }
-  .tabs button { background: none; border: 0; font: inherit; color: var(--muted); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 500; }
-  .tabs button.active { background: color-mix(in srgb, var(--link) 15%, transparent); color: var(--link); }
-  .theme-btn { margin-left: auto; background: none; border: 1px solid var(--line); color: var(--text); padding: 6px 12px; border-radius: 8px; cursor: pointer; font: inherit; font-size: .9rem; }
 
-  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 80px; }
-  h1, h2 { color: var(--heading); margin: 0 0 16px; font-weight: 600; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 24px; }
+  .nav {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 20px;
+    min-height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
 
-  /* Form */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--heading);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-solid);
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+    transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  }
+  .brand:hover { border-color: var(--link); color: var(--link); transform: translateY(-1px); }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin: 0 auto 0 6px;
+    overflow-x: auto;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+  }
+
+  .tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .tabs button:hover { color: var(--heading); }
+  .tabs button.active {
+    background: var(--surface-solid);
+    color: var(--link);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-solid);
+    color: var(--heading);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+  }
+  .icon-btn:hover { border-color: var(--link); color: var(--link); transform: translateY(-1px); }
+
+  /* ---------- Layout ---------- */
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 84px; }
+
+  .page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .page-head h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--heading);
+    margin: 0 0 4px;
+  }
+  .page-head p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  h2 svg { color: var(--link); flex: none; }
+
+  .card {
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-card), var(--specular);
+  }
+
+  /* ---------- KPI Bento Strip ---------- */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-card), var(--specular);
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .kpi-card:hover { transform: translateY(-2px); border-color: var(--kc, var(--link)); }
+  .kpi-card[aria-pressed="true"] {
+    border-color: var(--kc, var(--link));
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--kc, var(--link)) 22%, transparent), var(--shadow-card);
+  }
+  .kpi-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--kc, var(--link)) 14%, transparent);
+    color: var(--kc, var(--link));
+    border: 1px solid color-mix(in srgb, var(--kc, var(--link)) 26%, transparent);
+  }
+  .kpi-val {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--heading);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-lbl { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+  /* ---------- Login Card ---------- */
+  .login-shell {
+    min-height: calc(100vh - 64px);
+    display: grid;
+    place-items: center;
+    padding: 20px 0;
+  }
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 32px 28px;
+  }
+  .login-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+    color: #fff;
+    box-shadow: var(--shadow-btn);
+  }
+  .login-sub { margin: -8px 0 20px; font-size: 0.92rem; color: var(--muted); }
+
+  /* ---------- Forms ---------- */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .field.full { grid-column: 1 / -1; }
-  label { font-size: .9rem; font-weight: 500; color: var(--heading); }
-  input, select {
-    font: inherit; font-size: .95rem; padding: 10px 12px; border-radius: 8px;
-    border: 1px solid var(--line); background: var(--bg); color: var(--text); width: 100%;
+  label { font-size: 0.88rem; font-weight: 600; color: var(--heading); }
+  .req { color: var(--danger); }
+
+  input, select, textarea {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--field);
+    color: var(--text);
+    width: 100%;
+    min-height: 42px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
   }
-  input[type="file"] { padding: 8px; }
-  input:focus, select:focus { outline: 2px solid var(--link); border-color: transparent; }
+  textarea { min-height: 98px; resize: vertical; line-height: 1.55; }
+  input[type="file"] { padding: 8px 10px; font-size: 0.88rem; cursor: pointer; }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--link);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--link) 22%, transparent);
+    background: var(--surface-solid);
+  }
 
-  .radio-group { display: flex; gap: 16px; margin-top: 4px; }
-  .radio-group label { display: flex; align-items: center; gap: 6px; font-weight: 400; cursor: pointer; }
-  .radio-group input { width: auto; }
+  .pw-wrap { position: relative; display: flex; align-items: center; }
+  .pw-wrap input { padding-right: 46px; }
+  .pw-eye {
+    position: absolute;
+    right: 6px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 8px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .pw-eye:hover { color: var(--heading); background: var(--accent-soft); }
 
+  .segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 5px;
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    width: fit-content;
+  }
+  .segmented label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .segmented input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .segmented label:has(input:checked) {
+    background: var(--surface-solid);
+    color: var(--link);
+    box-shadow: var(--shadow-sm);
+  }
+  .segmented label:has(input:focus-visible) { outline: 2.5px solid var(--link); outline-offset: 2px; }
+
+  /* Cover & Badge Live Preview */
+  .cover-preview-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--field);
+    border: 1px solid var(--line);
+  }
+  .cover-thumb {
+    position: relative;
+    width: 54px;
+    height: 72px;
+    flex: none;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #0ea5e9 0%, #2563eb 55%, #4f46e5 100%);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 4px;
+    overflow: hidden;
+  }
+  .cover-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Buttons */
   .btn {
-    font: inherit; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 0;
-    background: var(--link); color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.94rem;
+    min-height: 42px;
+    padding: 9px 20px;
+    border-radius: 11px;
+    border: 0;
+    background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
   }
-  .btn:disabled { opacity: .6; cursor: not-allowed; }
-  .btn.danger { background: var(--danger); padding: 6px 12px; font-size: .85rem; }
-  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn:disabled { opacity: 0.58; cursor: not-allowed; box-shadow: none; }
+  .btn.ghost {
+    background: var(--surface-solid);
+    border: 1px solid var(--line-strong);
+    color: var(--heading);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn.ghost:hover:not(:disabled) { border-color: var(--link); color: var(--link); filter: none; }
+  .btn.danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid var(--danger-line);
+    box-shadow: none;
+    min-height: 36px;
+    padding: 6px 13px;
+    font-size: 0.85rem;
+  }
+  .btn.danger:hover:not(:disabled) { background: var(--danger); color: #fff; filter: none; }
+  .btn.danger-solid {
+    background: var(--danger);
+    color: #fff;
+    box-shadow: none;
+  }
+  .btn.small { min-height: 36px; padding: 6px 13px; font-size: 0.85rem; }
 
-  /* Tabel Daftar Materi */
-  .item-list { display: flex; flex-direction: column; gap: 12px; }
+  /* ---------- Filter Chips & Search ---------- */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 6px 13px;
+    min-height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-solid);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .chip:hover { border-color: var(--link); color: var(--link); }
+  .chip[aria-pressed="true"] {
+    background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  .search-box { position: relative; flex: 1 1 260px; max-width: 420px; }
+  .search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .search-box input { padding-left: 38px; }
+
+  /* ---------- Item Rows ---------- */
+  .item-list { display: flex; flex-direction: column; gap: 11px; }
   .item-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface-solid);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.16s ease, transform 0.16s ease;
   }
-  .item-info strong { color: var(--heading); display: block; font-size: 1.02rem; }
-  .item-meta { font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .badge { background: color-mix(in srgb, var(--link) 15%, transparent); color: var(--link); padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 500; }
+  .item-row:hover { border-color: color-mix(in srgb, var(--link) 45%, transparent); }
 
-  .msg { padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: .92rem; }
-  .msg.ok { background: #dcfce7; color: #166534; }
-  .msg.err { background: #fee2e2; color: #991b1b; }
-  .btn.small { padding: 6px 12px; font-size: .85rem; }
+  .item-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+  .item-thumb {
+    position: relative;
+    width: 44px;
+    height: 58px;
+    flex: none;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, var(--tc1, #0ea5e9), var(--tc2, #4f46e5));
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-align: center;
+    padding: 4px;
+    overflow: hidden;
+  }
+  .item-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .item-info { min-width: 0; flex: 1; }
+  .item-info strong {
+    color: var(--heading);
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .item-meta {
+    font-size: 0.84rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 5px;
+  }
+  .badge {
+    background: var(--accent-soft);
+    color: var(--link);
+    border: 1px solid color-mix(in srgb, var(--link) 25%, transparent);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .badge.lomba {
+    background: rgba(99, 102, 241, 0.13);
+    color: var(--link-2);
+    border-color: rgba(99, 102, 241, 0.28);
+  }
+  .badge.kuliah {
+    background: rgba(13, 148, 136, 0.12);
+    color: #0d9488;
+    border-color: rgba(13, 148, 136, 0.28);
+  }
+  :root[data-theme="dark"] .badge.kuliah { color: #2dd4bf; }
+
+  .meta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .meta-link:hover { text-decoration: underline; }
+
   .row-actions { display: flex; gap: 8px; flex-shrink: 0; }
-  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; z-index: 50; }
-  .modal-box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; width: 100%; max-width: 720px; }
-  .hint { font-size: .85rem; color: var(--muted); }
-  .check { display: flex; align-items: center; gap: 8px; font-weight: 400; cursor: pointer; }
-  .check input { width: auto; }
-  [hidden] { display: none !important; }
+
+  /* ---------- Messages & Math Preview ---------- */
+  .msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    font-size: 0.91rem;
+    font-weight: 500;
+  }
+  .msg.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+  .msg.err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-line); }
+
+  .math-preview {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--field);
+    border: 1px dashed var(--line-strong);
+    font-size: 0.95rem;
+    color: var(--heading);
+    min-height: 44px;
+  }
+  .math-preview-label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .hint { font-size: 0.83rem; color: var(--muted); }
+  .check { display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; font-size: 0.88rem; }
+  .check input { width: 16px; height: 16px; min-height: 0; }
+
+  /* ---------- Modal ---------- */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 36px 16px;
+    overflow-y: auto;
+    z-index: 50;
+  }
+  .modal-box {
+    background: var(--surface-solid);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    width: 100%;
+    max-width: 740px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .modal-head h2 { margin: 0; }
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--field);
+    color: var(--heading);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  .modal-close:hover { border-color: var(--link); color: var(--link); }
+
+  .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+    .tabs { order: 3; width: 100%; margin: 0; }
+    .item-row { flex-direction: column; align-items: stretch; }
+    .row-actions { justify-content: flex-end; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; border-radius: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
 </style>
 </head>
 <body>
 
 <header id="topNav" hidden>
-  <nav class="nav">
-    <a class="brand" href="/">&larr; Koko's Homepage</a>
-    <div class="tabs">
-      <button type="button" class="active" data-tab="materi">Kelola Materi &amp; Buku</button>
-      <button type="button" data-tab="pengaturan">Pengaturan</button>
+  <nav class="nav" aria-label="Navigasi Panel Admin">
+    <a class="brand" href="/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      Koko's Homepage
+    </a>
+    <div class="tabs" role="tablist" aria-label="Bagian Panel Admin">
+      <button type="button" class="active" role="tab" aria-selected="true" data-tab="materi">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        Materi &amp; Soal
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="pemanasan">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Soal Pemanasan
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="pengaturan">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Pengaturan
+      </button>
     </div>
-    <button type="button" class="theme-btn" id="themeBtn">Tema</button>
+    <div class="nav-right">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Ganti tema terang atau gelap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="themeLabel">Gelap</span>
+      </button>
+    </div>
   </nav>
 </header>
 
-<div class="wrap">
+<main class="wrap">
   <!-- Login Box -->
-  <div id="loginView" class="card" style="max-width: 400px; margin: 60px auto;" hidden>
-    <h2>Masuk Panel Admin</h2>
-    <div id="loginMsg" class="msg err" hidden></div>
-    <form id="loginForm">
-      <div class="field" style="margin-bottom: 16px;">
-        <label for="pwInput">Password Admin</label>
-        <input type="password" id="pwInput" required autofocus>
+  <div id="loginView" class="login-shell" hidden>
+    <div class="card login-card">
+      <div class="login-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
-      <button type="submit" class="btn" style="width: 100%; justify-content: center;">Masuk</button>
-    </form>
+      <h2>Masuk Panel Admin</h2>
+      <p class="login-sub">Kelola buku olimpiade, paket soal lomba, arsip kuliah, dan tantangan harian.</p>
+      <div id="loginMsg" class="msg err" role="alert" hidden></div>
+      <form id="loginForm">
+        <div class="field" style="margin-bottom: 18px;">
+          <label for="pwInput">Password Admin</label>
+          <div class="pw-wrap">
+            <input type="password" id="pwInput" autocomplete="current-password" required autofocus>
+            <button type="button" class="pw-eye" data-toggle-pw="pwInput" aria-label="Tampilkan sandi" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn" id="loginBtn" style="width: 100%;">Masuk ke Dashboard</button>
+      </form>
+    </div>
   </div>
 
   <!-- Dashboard Utama -->
   <div id="appView" hidden>
     <!-- TAB 1: KELOLA MATERI -->
     <section id="tab-materi">
+      <div class="page-head">
+        <div>
+          <h1>Kelola Materi &amp; Repositori</h1>
+          <p>Tambah, perbarui, dan organisasikan buku olimpiade, soal lomba, serta arsip kuliah.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-label="Ringkasan jumlah materi">
+        <button type="button" class="kpi-card" data-filter-sec="all" aria-pressed="true" style="--kc: #0284c7;">
+          <span class="kpi-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
+          <span><strong class="kpi-val" id="kpiTotal">0</strong><span class="kpi-lbl">Total Materi</span></span>
+        </button>
+        <button type="button" class="kpi-card" data-filter-sec="olimpiade" aria-pressed="false" style="--kc: #0ea5e9;">
+          <span class="kpi-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+          <span><strong class="kpi-val" id="kpiOlim">0</strong><span class="kpi-lbl">Buku Olimpiade</span></span>
+        </button>
+        <button type="button" class="kpi-card" data-filter-sec="lomba" aria-pressed="false" style="--kc: #6366f1;">
+          <span class="kpi-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+          <span><strong class="kpi-val" id="kpiLomba">0</strong><span class="kpi-lbl">Soal Lomba</span></span>
+        </button>
+        <button type="button" class="kpi-card" data-filter-sec="kuliah" aria-pressed="false" style="--kc: #0d9488;">
+          <span class="kpi-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span><strong class="kpi-val" id="kpiKuliah">0</strong><span class="kpi-lbl">Arsip Kuliah</span></span>
+        </button>
+      </div>
+
       <div class="card">
-        <h2>Tambah / Upload Buku &amp; Materi</h2>
-        <div id="formMsg" class="msg" hidden></div>
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          Tambah / Upload Buku &amp; Materi
+        </h2>
+        <div id="formMsg" class="msg" role="status" hidden></div>
         <form id="uploadForm" class="grid">
           <div class="field">
             <label for="sectionSel">Halaman Tujuan</label>
             <select id="sectionSel">
-              <option value="olimpiade">Olimpiade</option>
+              <option value="olimpiade">Olimpiade (Buku Topik)</option>
+              <option value="lomba">Soal Soal Lomba</option>
               <option value="kuliah">Kuliah</option>
             </select>
           </div>
@@ -148,6 +802,22 @@
               <option value="kombin">Kombinatorika</option>
               <option value="problem-solving">Problem Solving</option>
             </select>
+          </div>
+
+          <!-- Opsi Khusus Soal Lomba -->
+          <div class="field" id="lombaLevelField" hidden>
+            <label for="lombaLevelSel">Tingkat / Jenjang</label>
+            <select id="lombaLevelSel">
+              <option value="sma">SMA / Sederajat</option>
+              <option value="smp">SMP / Sederajat</option>
+              <option value="mahasiswa">Mahasiswa / PT</option>
+              <option value="umum">Umum / Campuran</option>
+            </select>
+          </div>
+
+          <div class="field" id="lombaYearField" hidden>
+            <label for="lombaYearInput">Tahun (Opsional)</label>
+            <input type="text" id="lombaYearInput" maxlength="20" placeholder="Contoh: 2026">
           </div>
 
           <!-- Opsi Khusus Kuliah -->
@@ -173,17 +843,17 @@
           </div>
 
           <div class="field" id="kuliahSubjectField" hidden>
-            <label for="subjectInput">Nama Mata Kuliah</label>
+            <label for="subjectInput" id="subjectLabel">Nama Mata Kuliah</label>
             <input type="text" id="subjectInput" placeholder="Contoh: Kalkulus 1">
           </div>
 
           <div class="field">
-            <label for="titleInput">Judul Buku / Materi *</label>
+            <label for="titleInput" id="titleLabel">Judul Buku / Materi <span class="req">*</span></label>
             <input type="text" id="titleInput" required placeholder="Contoh: 104 Number Theory Problems">
           </div>
 
           <div class="field">
-            <label for="authorInput">Penulis / Dosen</label>
+            <label for="authorInput" id="authorLabel">Penulis / Dosen</label>
             <input type="text" id="authorInput" placeholder="Contoh: Titu Andreescu">
           </div>
 
@@ -193,13 +863,35 @@
           </div>
 
           <div class="field">
-            <label for="coverFile">Gambar Sampul (Opsional, JPG/PNG)</label>
+            <label for="coverFile">Gambar Sampul (Opsional, JPG/PNG/WebP)</label>
             <input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp">
           </div>
 
           <div class="field full">
-            <label>Sumber Dokumen *</label>
-            <div class="radio-group">
+            <div class="cover-preview-row">
+              <div class="cover-thumb" id="coverPreviewBox">
+                <span id="coverPreviewBadge">KOKO</span>
+                <img id="coverPreviewImg" alt="Pratinjau sampul" hidden>
+              </div>
+              <div>
+                <strong style="display:block; color: var(--heading); font-size: 0.92rem;" id="coverPreviewTitle">Pratinjau Sampul Kartu</strong>
+                <span class="hint" id="coverPreviewHint">Singkatan otomatis diambil dari 4 huruf pertama judul jika dibiarkan kosong.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field full" id="lombaSolutionField" hidden>
+            <label for="solFile">Pembahasan Soal (Opsional — Upload File ATAU Isi Link)</label>
+            <div class="grid">
+              <input type="file" id="solFile" accept=".pdf,.ppt,.pptx,.zip">
+              <input type="url" id="solutionUrlInput" placeholder="Atau link Google Drive / URL pembahasan">
+            </div>
+            <span class="hint">Kosongkan keduanya jika pembahasan sudah menyatu dengan file soal.</span>
+          </div>
+
+          <div class="field full">
+            <label>Sumber Dokumen <span class="req">*</span></label>
+            <div class="segmented" role="radiogroup" aria-label="Sumber dokumen">
               <label><input type="radio" name="srcMode" value="upload" checked> Upload File (PDF / PPT / ZIP)</label>
               <label><input type="radio" name="srcMode" value="link"> Link Google Drive / URL</label>
             </div>
@@ -208,6 +900,7 @@
           <div class="field full" id="docFileField">
             <label for="docFile" id="docFileLabel">Pilih Berkas (Maks. 25 MB)</label>
             <input type="file" id="docFile" accept=".pdf,.ppt,.pptx,.zip">
+            <span class="hint" id="docFileHint">Format didukung: PDF, PPT, PPTX, atau ZIP.</span>
           </div>
 
           <div class="field full" id="docLinkField" hidden>
@@ -216,59 +909,176 @@
           </div>
 
           <div class="field full">
-            <button type="submit" class="btn" id="submitBtn">Simpan &amp; Terbitkan ke Website</button>
+            <button type="submit" class="btn" id="submitBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              Simpan &amp; Terbitkan ke Website
+            </button>
           </div>
         </form>
       </div>
 
       <div class="card">
-        <h2>Daftar Materi Terunggah (<span id="itemCount">0</span>)</h2>
-        <div class="field" style="margin-bottom: 14px;">
-          <input type="search" id="itemSearch" placeholder="Cari judul, penulis, topik, semester, atau mata kuliah..." autocomplete="off" aria-label="Cari materi terunggah">
-          <span class="hint" id="itemFound" role="status" hidden></span>
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+          Daftar Materi Terunggah (<span id="itemCount">0</span>)
+        </h2>
+        <div class="toolbar">
+          <div class="chip-row" id="secFilterRow" role="group" aria-label="Filter kategori materi">
+            <button type="button" class="chip" data-sec="all" aria-pressed="true">Semua</button>
+            <button type="button" class="chip" data-sec="olimpiade" aria-pressed="false">Olimpiade</button>
+            <button type="button" class="chip" data-sec="lomba" aria-pressed="false">Soal Lomba</button>
+            <button type="button" class="chip" data-sec="kuliah" aria-pressed="false">Kuliah</button>
+          </div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="itemSearch" placeholder="Cari judul, penulis, topik, atau matkul..." autocomplete="off" aria-label="Cari materi terunggah">
+          </div>
         </div>
+        <span class="hint" id="itemFound" role="status" aria-atomic="true" style="display:block; margin-bottom:10px;" hidden></span>
         <div id="itemsList" class="item-list"></div>
       </div>
     </section>
 
-    <!-- TAB 2: PENGATURAN -->
-    <section id="tab-pengaturan" hidden>
-      <div class="card" style="max-width: 480px;">
-        <h2>Ganti Password Admin</h2>
-        <div id="pwMsg" class="msg" hidden></div>
-        <form id="pwForm" style="display: flex; flex-direction: column; gap: 14px;">
+    <!-- TAB 2: SOAL PEMANASAN -->
+    <section id="tab-pemanasan" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Soal Pemanasan Harian</h1>
+          <p>Tambah dan sunting soal tantangan harian di Beranda dengan dukungan notasi matematika LaTeX.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Tambah Soal Pemanasan
+        </h2>
+        <p class="hint" style="margin: -6px 0 16px;">Gunakan <code>$...$</code> untuk rumus sebaris atau <code>$$...$$</code> untuk rumus blok, misalnya <code>$2^{100} \equiv 2 \pmod{7}$</code>.</p>
+        <div id="wuFormMsg" class="msg" role="status" hidden></div>
+        <form id="warmupForm" class="grid">
           <div class="field">
-            <label for="curPw">Password Saat Ini</label>
-            <input type="password" id="curPw" required>
+            <label for="wuTopic">Topik <span class="req">*</span></label>
+            <input type="text" id="wuTopic" list="wuTopicList" required placeholder="Contoh: Teori Bilangan">
+            <datalist id="wuTopicList">
+              <option value="Teori Bilangan">
+              <option value="Aljabar">
+              <option value="Geometri">
+              <option value="Kombinatorika">
+              <option value="Problem Solving">
+            </datalist>
           </div>
           <div class="field">
-            <label for="newPw">Password Baru (Minimal 8 karakter)</label>
-            <input type="password" id="newPw" minlength="8" required>
+            <label for="wuAnswer">Jawaban (Angka) <span class="req">*</span></label>
+            <input type="text" id="wuAnswer" inputmode="decimal" required placeholder="Contoh: 2 atau 151200">
           </div>
-          <div>
-            <button type="submit" class="btn">Perbarui Password</button>
+          <div class="field full">
+            <label for="wuQuestion">Pertanyaan <span class="req">*</span></label>
+            <textarea id="wuQuestion" required placeholder="Contoh: Berapa sisa pembagian $2^{100}$ oleh $7$?"></textarea>
+            <div class="math-preview" id="wuQPreview">
+              <span class="math-preview-label">Pratinjau Pertanyaan</span>
+              <span class="hint">Ketik pertanyaan di atas untuk melihat hasil render KaTeX...</span>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="wuSolution">Pembahasan (Opsional)</label>
+            <textarea id="wuSolution" placeholder="Contoh: Karena $2^3 = 8 \equiv 1 \pmod{7}$ dan $100 = 3 \cdot 33 + 1$, maka $2^{100} \equiv 2 \pmod{7}$."></textarea>
+            <div class="math-preview" id="wuSPreview">
+              <span class="math-preview-label">Pratinjau Pembahasan</span>
+              <span class="hint">Ketik pembahasan di atas untuk melihat hasil render KaTeX...</span>
+            </div>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn" id="wuSubmitBtn">Simpan Soal Pemanasan</button>
           </div>
         </form>
       </div>
 
-      <div class="card" style="max-width: 480px;">
-        <h2>Sesi</h2>
-        <button type="button" class="btn danger" id="logoutBtn">Keluar dari Panel Admin</button>
+      <div class="card">
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Daftar Soal Pemanasan (<span id="warmupCount">0</span>)
+        </h2>
+        <p class="hint" style="margin: -6px 0 14px;">Jika daftar ini terisi, Beranda memutar soal dari daftar ini setiap hari (bila kosong, 8 soal bawaan tetap tampil).</p>
+        <div id="warmupsList" class="item-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PENGATURAN -->
+    <section id="tab-pengaturan" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Pengaturan &amp; Keamanan</h1>
+          <p>Perbarui sandi admin, unduh cadangan metadata, atau akhiri sesi login.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="card">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            Ganti Password Admin
+          </h2>
+          <div id="pwMsg" class="msg" role="status" hidden></div>
+          <form id="pwForm" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="field">
+              <label for="curPw">Password Saat Ini</label>
+              <div class="pw-wrap">
+                <input type="password" id="curPw" autocomplete="current-password" required>
+                <button type="button" class="pw-eye" data-toggle-pw="curPw" aria-label="Tampilkan sandi saat ini" aria-pressed="false">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="newPw">Password Baru (Minimal 8 karakter)</label>
+              <div class="pw-wrap">
+                <input type="password" id="newPw" autocomplete="new-password" minlength="8" required>
+                <button type="button" class="pw-eye" data-toggle-pw="newPw" aria-label="Tampilkan sandi baru" aria-pressed="false">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="btn">Perbarui Password</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+          <div>
+            <h2>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Cadangan Data &amp; Sesi
+            </h2>
+            <p class="hint" style="margin: -6px 0 14px;">Unduh salinan daftar materi dan soal pemanasan sebagai berkas JSON untuk arsip cadangan.</p>
+            <button type="button" class="btn ghost" id="exportBtn">Unduh Cadangan JSON</button>
+          </div>
+          <hr style="border:0; border-top:1px solid var(--line); width:100%; margin:4px 0;">
+          <div>
+            <strong style="display:block; color:var(--heading); margin-bottom:6px;">Akhiri Sesi Admin</strong>
+            <p class="hint" style="margin:0 0 12px;">Hapus cookie sesi login dari peramban ini.</p>
+            <button type="button" class="btn danger-solid" id="logoutBtn">Keluar dari Panel Admin</button>
+          </div>
+        </div>
       </div>
     </section>
   </div>
-</div>
+</main>
 
 <!-- Modal Edit Materi -->
 <div id="editModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle" hidden>
   <div class="modal-box">
-    <h2 id="editModalTitle">Edit Materi</h2>
-    <div id="editMsg" class="msg err" hidden></div>
+    <div class="modal-head">
+      <h2 id="editModalTitle">Edit Materi</h2>
+      <button type="button" class="modal-close" id="eCloseX" aria-label="Tutup modal edit materi">&times;</button>
+    </div>
+    <div id="editMsg" class="msg err" role="alert" hidden></div>
     <form id="editForm" class="grid">
       <div class="field">
         <label for="eSection">Halaman Tujuan</label>
         <select id="eSection">
-          <option value="olimpiade">Olimpiade</option>
+          <option value="olimpiade">Olimpiade (Buku Topik)</option>
+          <option value="lomba">Soal Soal Lomba</option>
           <option value="kuliah">Kuliah</option>
         </select>
       </div>
@@ -282,6 +1092,21 @@
           <option value="kombin">Kombinatorika</option>
           <option value="problem-solving">Problem Solving</option>
         </select>
+      </div>
+
+      <div class="field" id="eLombaLevelField" hidden>
+        <label for="eLombaLevel">Tingkat / Jenjang</label>
+        <select id="eLombaLevel">
+          <option value="sma">SMA / Sederajat</option>
+          <option value="smp">SMP / Sederajat</option>
+          <option value="mahasiswa">Mahasiswa / PT</option>
+          <option value="umum">Umum / Campuran</option>
+        </select>
+      </div>
+
+      <div class="field" id="eLombaYearField" hidden>
+        <label for="eLombaYear">Tahun (Opsional)</label>
+        <input type="text" id="eLombaYear" maxlength="20" placeholder="Contoh: 2026">
       </div>
 
       <div class="field" id="eSemField" hidden>
@@ -306,17 +1131,17 @@
       </div>
 
       <div class="field" id="eSubjectField" hidden>
-        <label for="eSubject">Nama Mata Kuliah</label>
+        <label for="eSubject" id="eSubjectLabel">Nama Mata Kuliah</label>
         <input type="text" id="eSubject">
       </div>
 
       <div class="field">
-        <label for="eTitle">Judul Buku / Materi *</label>
+        <label for="eTitle">Judul Buku / Materi <span class="req">*</span></label>
         <input type="text" id="eTitle" required>
       </div>
 
       <div class="field">
-        <label for="eAuthor">Penulis / Dosen</label>
+        <label for="eAuthor" id="eAuthorLabel">Penulis / Dosen</label>
         <input type="text" id="eAuthor">
       </div>
 
@@ -325,9 +1150,20 @@
         <input type="text" id="eBadge" maxlength="10">
       </div>
 
+      <div class="field full" id="eLombaSolutionField" hidden>
+        <label>Pembahasan saat ini (Opsional)</label>
+        <a id="eCurrentSolution" href="#" target="_blank" rel="noopener" class="meta-link" style="word-break: break-all;">Buka pembahasan</a>
+        <span id="eNoSolution" class="hint">Belum ada file/link pembahasan terpisah.</span>
+        <div class="grid" style="margin-top: 6px;">
+          <input type="file" id="eSolFile" accept=".pdf,.ppt,.pptx,.zip" aria-label="Upload file pembahasan baru">
+          <input type="url" id="eSolutionUrl" placeholder="Atau ganti dengan link pembahasan baru" aria-label="Link pembahasan baru">
+        </div>
+        <label class="check" id="eRemoveSolutionWrap"><input type="checkbox" id="eRemoveSolution"> Hapus pembahasan yang ada</label>
+      </div>
+
       <div class="field full">
         <label>File saat ini</label>
-        <a id="eCurrentFile" href="#" target="_blank" style="color: var(--link); word-break: break-all;">Buka file</a>
+        <a id="eCurrentFile" href="#" target="_blank" rel="noopener" class="meta-link" style="word-break: break-all;">Buka file</a>
         <span class="hint">Biarkan kolom di bawah kosong jika file tidak ingin diganti.</span>
       </div>
 
@@ -343,25 +1179,61 @@
 
       <div class="field">
         <label>Sampul saat ini</label>
-        <a id="eCurrentCover" href="#" target="_blank" style="color: var(--link);">Lihat sampul</a>
+        <a id="eCurrentCover" href="#" target="_blank" rel="noopener" class="meta-link">Lihat sampul</a>
         <span id="eNoCover" class="hint">Belum ada gambar sampul.</span>
       </div>
 
       <div class="field">
-        <label for="eCoverFile">Ganti sampul (opsional, JPG/PNG)</label>
+        <label for="eCoverFile">Ganti sampul (opsional, JPG/PNG/WebP)</label>
         <input type="file" id="eCoverFile" accept="image/jpeg,image/png,image/webp">
         <label class="check" id="eRemoveCoverWrap"><input type="checkbox" id="eRemoveCover"> Hapus sampul yang ada</label>
       </div>
 
-      <div class="field full" style="flex-direction: row; gap: 10px;">
-        <button type="submit" class="btn" id="eSubmitBtn">Simpan Perubahan</button>
+      <div class="field full" style="flex-direction: row; gap: 10px; justify-content: flex-end;">
         <button type="button" class="btn ghost" id="eCancelBtn">Batal</button>
+        <button type="submit" class="btn" id="eSubmitBtn">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Edit Soal Pemanasan -->
+<div id="editWarmupModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editWarmupTitle" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="editWarmupTitle">Edit Soal Pemanasan</h2>
+      <button type="button" class="modal-close" id="ewCloseX" aria-label="Tutup modal edit soal">&times;</button>
+    </div>
+    <div id="editWuMsg" class="msg err" role="alert" hidden></div>
+    <form id="editWarmupForm" class="grid">
+      <div class="field">
+        <label for="ewTopic">Topik <span class="req">*</span></label>
+        <input type="text" id="ewTopic" list="wuTopicList" required>
+      </div>
+      <div class="field">
+        <label for="ewAnswer">Jawaban (Angka) <span class="req">*</span></label>
+        <input type="text" id="ewAnswer" inputmode="decimal" required>
+      </div>
+      <div class="field full">
+        <label for="ewQuestion">Pertanyaan <span class="req">*</span></label>
+        <textarea id="ewQuestion" required></textarea>
+      </div>
+      <div class="field full">
+        <label for="ewSolution">Pembahasan</label>
+        <textarea id="ewSolution"></textarea>
+      </div>
+      <div class="field full" style="flex-direction: row; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="btn ghost" id="ewCancelBtn">Batal</button>
+        <button type="submit" class="btn" id="ewSubmitBtn">Simpan Perubahan</button>
       </div>
     </form>
   </div>
 </div>
 
 <script>
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
   const api = (url, opts = {}) => fetch(url, {
     ...opts,
     headers: {
@@ -387,13 +1259,67 @@
     reader.readAsDataURL(file);
   });
 
+  const formatBytes = n => {
+    if (!n) return '';
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(1) + ' MB';
+  };
+
+  function showMsg(el, text, isErr) {
+    el.className = 'msg ' + (isErr ? 'err' : 'ok');
+    el.textContent = text;
+    el.hidden = false;
+  }
+
+  // Render KaTeX untuk pratinjau soal pemanasan
+  function renderMathPreview(boxId, text, emptyHint) {
+    const box = $(boxId);
+    if (!box) return;
+    box.innerHTML = '<span class="math-preview-label">' + esc(boxId === 'wuQPreview' ? 'Pratinjau Pertanyaan' : 'Pratinjau Pembahasan') + '</span>';
+    const val = String(text || '').trim();
+    if (!val) {
+      const h = document.createElement('span');
+      h.className = 'hint';
+      h.textContent = emptyHint;
+      box.appendChild(h);
+      return;
+    }
+    const content = document.createElement('div');
+    content.textContent = val;
+    box.appendChild(content);
+    if (typeof window.renderMathInElement === 'function') {
+      window.renderMathInElement(content, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true }
+        ],
+        throwOnError: false
+      });
+    }
+  }
+
+  // Toggle tampilkan/sembunyikan sandi
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-toggle-pw]');
+    if (!btn) return;
+    const input = $(btn.dataset.togglePw);
+    if (!input) return;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    btn.setAttribute('aria-label', show ? 'Sembunyikan sandi' : 'Tampilkan sandi');
+  });
+
   // Di Vercel, file diunggah langsung dari browser ke Vercel Blob (tanpa batas 4,5 MB)
   let clientUpload = false;
   const configReady = fetch('/api/config')
     .then(r => r.json())
     .then(c => {
       clientUpload = !!c.clientUpload;
-      if (clientUpload) document.getElementById('docFileLabel').textContent = 'Pilih Berkas (Maks. 100 MB)';
+      if (clientUpload) $('docFileLabel').textContent = 'Pilih Berkas (Maks. 100 MB)';
     })
     .catch(() => {});
 
@@ -416,100 +1342,160 @@
   async function init() {
     try {
       await api('/api/admin/me');
-      document.getElementById('loginView').hidden = true;
-      document.getElementById('topNav').hidden = false;
-      document.getElementById('appView').hidden = false;
+      $('loginView').hidden = true;
+      $('topNav').hidden = false;
+      $('appView').hidden = false;
       loadItems();
+      loadWarmups();
     } catch {
-      document.getElementById('loginView').hidden = false;
-      document.getElementById('topNav').hidden = true;
-      document.getElementById('appView').hidden = true;
+      $('loginView').hidden = false;
+      $('topNav').hidden = true;
+      $('appView').hidden = true;
     }
   }
 
   // Login
-  document.getElementById('loginForm').addEventListener('submit', async e => {
+  $('loginForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const msg = document.getElementById('loginMsg');
+    const msg = $('loginMsg');
+    const btn = $('loginBtn');
     msg.hidden = true;
+    btn.disabled = true;
+    btn.textContent = 'Memeriksa...';
     try {
-      await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: document.getElementById('pwInput').value }) });
+      await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: $('pwInput').value }) });
+      $('pwInput').value = '';
       init();
     } catch (err) {
-      msg.textContent = err.message;
-      msg.hidden = false;
+      showMsg(msg, err.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Masuk ke Dashboard';
     }
   });
 
   // Logout
-  document.getElementById('logoutBtn').addEventListener('click', async () => {
-    try {
-      await api('/api/admin/logout', { method: 'POST' });
-    } catch (_) {}
+  $('logoutBtn').addEventListener('click', async () => {
+    try { await api('/api/admin/logout', { method: 'POST' }); } catch (_) {}
     location.reload();
   });
 
   // Navigasi Tab
   document.querySelectorAll('.tabs button').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-materi').hidden = btn.dataset.tab !== 'materi';
-      document.getElementById('tab-pengaturan').hidden = btn.dataset.tab !== 'pengaturan';
+      document.querySelectorAll('.tabs button').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      $('tab-materi').hidden = btn.dataset.tab !== 'materi';
+      $('tab-pemanasan').hidden = btn.dataset.tab !== 'pemanasan';
+      $('tab-pengaturan').hidden = btn.dataset.tab !== 'pengaturan';
     });
   });
 
-  // Toggle field Olimpiade vs Kuliah
-  const sectionSel = document.getElementById('sectionSel');
-  sectionSel.addEventListener('change', () => {
-    const isKuliah = sectionSel.value === 'kuliah';
-    document.getElementById('olimTopicField').hidden = isKuliah;
-    document.getElementById('kuliahSemField').hidden = !isKuliah;
-    document.getElementById('kuliahJenisField').hidden = !isKuliah;
-    document.getElementById('kuliahSubjectField').hidden = !isKuliah;
+  // Toggle field Olimpiade vs Soal Lomba vs Kuliah
+  const sectionSel = $('sectionSel');
+  function syncUploadSection() {
+    const sec = sectionSel.value;
+    const isOlim = sec === 'olimpiade';
+    const isLomba = sec === 'lomba';
+    const isKuliah = sec === 'kuliah';
+    $('olimTopicField').hidden = !isOlim;
+    $('lombaLevelField').hidden = !isLomba;
+    $('lombaYearField').hidden = !isLomba;
+    $('lombaSolutionField').hidden = !isLomba;
+    $('kuliahSemField').hidden = !isKuliah;
+    $('kuliahJenisField').hidden = !isKuliah;
+    $('kuliahSubjectField').hidden = !(isKuliah || isLomba);
+    $('subjectLabel').textContent = isLomba ? 'Nama Ajang / Babak' : 'Nama Mata Kuliah';
+    $('subjectInput').placeholder = isLomba ? 'Contoh: OMVN SMA — Final' : 'Contoh: Kalkulus 1';
+    $('titleLabel').innerHTML = (isLomba ? 'Judul Paket Soal' : 'Judul Buku / Materi') + ' <span class="req">*</span>';
+    $('titleInput').placeholder = isLomba ? 'Contoh: Soal Penyisihan OSN Matematika 2025' : 'Contoh: 104 Number Theory Problems';
+    $('authorLabel').textContent = isLomba ? 'Penyelenggara / Tim Soal' : 'Penulis / Dosen';
+    $('authorInput').placeholder = isLomba ? 'Contoh: Pusat Prestasi Nasional / Tim Soal' : 'Contoh: Titu Andreescu';
+  }
+  sectionSel.addEventListener('change', syncUploadSection);
+  syncUploadSection();
+
+  // Pratinjau singkatan & sampul secara real-time
+  function updateCoverPreview() {
+    const title = $('titleInput').value.trim();
+    const badge = $('badgeInput').value.trim();
+    $('coverPreviewBadge').textContent = (badge || title.slice(0, 4) || 'KOKO').toUpperCase();
+    $('coverPreviewTitle').textContent = title || 'Pratinjau Sampul Kartu';
+  }
+  $('titleInput').addEventListener('input', updateCoverPreview);
+  $('badgeInput').addEventListener('input', updateCoverPreview);
+
+  $('coverFile').addEventListener('change', async () => {
+    const file = $('coverFile').files[0];
+    const img = $('coverPreviewImg');
+    if (!file) {
+      img.hidden = true;
+      img.removeAttribute('src');
+      $('coverPreviewHint').textContent = 'Singkatan otomatis diambil dari 4 huruf pertama judul jika dibiarkan kosong.';
+      return;
+    }
+    try {
+      const dataUrl = await fileToBase64(file);
+      img.src = dataUrl;
+      img.hidden = false;
+      $('coverPreviewHint').textContent = file.name + ' (' + formatBytes(file.size) + ')';
+    } catch (_) {}
+  });
+
+  $('docFile').addEventListener('change', () => {
+    const file = $('docFile').files[0];
+    $('docFileHint').textContent = file
+      ? 'Terpilih: ' + file.name + ' (' + formatBytes(file.size) + ')'
+      : 'Format didukung: PDF, PPT, PPTX, atau ZIP.';
   });
 
   // Toggle Upload File vs Link Drive
   document.querySelectorAll('input[name="srcMode"]').forEach(r => {
     r.addEventListener('change', () => {
       const isUpload = r.value === 'upload';
-      document.getElementById('docFileField').hidden = !isUpload;
-      document.getElementById('docLinkField').hidden = isUpload;
+      $('docFileField').hidden = !isUpload;
+      $('docLinkField').hidden = isUpload;
     });
   });
 
   // Submit Form Upload
-  document.getElementById('uploadForm').addEventListener('submit', async e => {
+  $('uploadForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const btn = document.getElementById('submitBtn');
-    const msg = document.getElementById('formMsg');
+    const btn = $('submitBtn');
+    const msg = $('formMsg');
     msg.hidden = true;
     btn.disabled = true;
     btn.textContent = 'Mengunggah...';
 
     try {
       const mode = document.querySelector('input[name="srcMode"]:checked').value;
-      const docInput = document.getElementById('docFile');
-      const coverInput = document.getElementById('coverFile');
+      const docFile = mode === 'upload' ? $('docFile').files[0] : null;
+      const coverFile = $('coverFile').files[0];
+      const solFile = sectionSel.value === 'lomba' ? $('solFile').files[0] : null;
+      const solLink = sectionSel.value === 'lomba' ? $('solutionUrlInput').value.trim() : '';
+      if (solFile && solLink) throw new Error('Pembahasan: pilih salah satu, upload file ATAU isi link');
 
       await configReady;
-      const docFile = mode === 'upload' ? docInput.files[0] : null;
-      const coverFile = coverInput.files[0];
 
       const payload = {
         section: sectionSel.value,
-        topic: document.getElementById('topicSel').value,
-        sem: document.getElementById('semSel').value,
-        jenis: document.getElementById('jenisSel').value,
-        subject: document.getElementById('subjectInput').value,
-        title: document.getElementById('titleInput').value,
-        author: document.getElementById('authorInput').value,
-        badge: document.getElementById('badgeInput').value,
-        externalUrl: mode === 'link' ? document.getElementById('externalUrl').value : ''
+        topic: $('topicSel').value,
+        lombaLevel: $('lombaLevelSel').value,
+        lombaYear: $('lombaYearInput').value,
+        solutionUrl: solLink,
+        sem: $('semSel').value,
+        jenis: $('jenisSel').value,
+        subject: $('subjectInput').value,
+        title: $('titleInput').value,
+        author: $('authorInput').value,
+        badge: $('badgeInput').value,
+        externalUrl: mode === 'link' ? $('externalUrl').value : ''
       };
 
       if (clientUpload) {
-        // Vercel: upload langsung ke Blob, server hanya menerima URL-nya
         if (docFile) {
           btn.textContent = 'Mengunggah berkas...';
           payload.fileBlobUrl = await uploadToBlob(docFile, 'doc', ['.pdf', '.ppt', '.pptx', '.zip']);
@@ -518,74 +1504,102 @@
           btn.textContent = 'Mengunggah sampul...';
           payload.coverBlobUrl = await uploadToBlob(coverFile, 'cov', ['.jpg', '.jpeg', '.png', '.webp']);
         }
+        if (solFile) {
+          btn.textContent = 'Mengunggah pembahasan...';
+          payload.solutionBlobUrl = await uploadToBlob(solFile, 'sol', ['.pdf', '.ppt', '.pptx', '.zip']);
+        }
       } else {
-        // Lokal: kirim sebagai base64 seperti sebelumnya
         payload.fileData = docFile ? await fileToBase64(docFile) : '';
         payload.coverData = coverFile ? await fileToBase64(coverFile) : '';
+        payload.solutionData = solFile ? await fileToBase64(solFile) : '';
       }
 
       btn.textContent = 'Menyimpan...';
       await api('/api/admin/items', { method: 'POST', body: JSON.stringify(payload) });
       e.target.reset();
-      sectionSel.dispatchEvent(new Event('change'));
+      syncUploadSection();
+      updateCoverPreview();
+      $('coverPreviewImg').hidden = true;
+      $('coverPreviewHint').textContent = 'Singkatan otomatis diambil dari 4 huruf pertama judul jika dibiarkan kosong.';
+      $('docFileHint').textContent = 'Format didukung: PDF, PPT, PPTX, atau ZIP.';
       const uploadRadio = document.querySelector('input[name="srcMode"][value="upload"]');
       uploadRadio.checked = true;
       uploadRadio.dispatchEvent(new Event('change'));
 
-      msg.className = 'msg ok';
-      msg.textContent = 'Materi berhasil disimpan dan langsung tampil di website!';
-      msg.hidden = false;
+      showMsg(msg, 'Materi berhasil disimpan dan langsung tampil di website!', false);
       loadItems();
     } catch (err) {
-      msg.className = 'msg err';
-      msg.textContent = err.message;
-      msg.hidden = false;
+      showMsg(msg, err.message, true);
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Simpan & Terbitkan ke Website';
+      btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Simpan &amp; Terbitkan ke Website';
     }
   });
 
-  // Muat daftar materi
+  // Muat & Filter Daftar Materi
   let currentItems = [];
+  let activeSecFilter = 'all';
   const topicLabels = { teobil: 'Teori Bilangan', aljabar: 'Aljabar', geo: 'Geometri', kombin: 'Kombinatorika', 'problem-solving': 'Problem Solving' };
+  const jenisNames = { buku: 'Buku', ppt: 'PPT', soal: 'Soal Ujian', exercise: 'Exercise' };
+  const levelLabels = { smp: 'SMP', sma: 'SMA', mahasiswa: 'Mahasiswa', umum: 'Umum' };
+  const normText = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  function updateKpis() {
+    $('kpiTotal').textContent = currentItems.length;
+    $('kpiOlim').textContent = currentItems.filter(i => i.section === 'olimpiade').length;
+    $('kpiLomba').textContent = currentItems.filter(i => i.section === 'lomba').length;
+    $('kpiKuliah').textContent = currentItems.filter(i => i.section === 'kuliah').length;
+  }
+
+  function setSecFilter(sec) {
+    activeSecFilter = sec;
+    document.querySelectorAll('#secFilterRow .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.sec === sec ? 'true' : 'false'));
+    document.querySelectorAll('.kpi-card[data-filter-sec]').forEach(c => c.setAttribute('aria-pressed', c.dataset.filterSec === sec ? 'true' : 'false'));
+    renderItems();
+  }
+
+  $('secFilterRow').addEventListener('click', e => {
+    const btn = e.target.closest('.chip[data-sec]');
+    if (btn) setSecFilter(btn.dataset.sec);
+  });
+  document.querySelectorAll('.kpi-card[data-filter-sec]').forEach(btn => {
+    btn.addEventListener('click', () => setSecFilter(btn.dataset.filterSec));
+  });
+
   async function loadItems() {
     try {
       const { items } = await api('/api/admin/items');
-      currentItems = items;
-      document.getElementById('itemCount').textContent = items.length;
+      currentItems = items || [];
+      $('itemCount').textContent = currentItems.length;
+      updateKpis();
       renderItems();
     } catch (err) {
-      const msg = document.getElementById('formMsg');
-      msg.className = 'msg err';
-      msg.textContent = err.message || 'Gagal memuat daftar materi';
-      msg.hidden = false;
+      showMsg($('formMsg'), err.message || 'Gagal memuat daftar materi', true);
     }
   }
 
-  const jenisNames = { buku: 'Buku', ppt: 'PPT', soal: 'Soal Ujian', exercise: 'Exercise' };
-  const normText = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-
-  // Teks yang dicari: judul, penulis, singkatan, mata kuliah, dan label kategori
   function searchText(it) {
     const semText = it.sem === 'luar' ? 'di luar jurusan' : 'semester ' + it.sem;
     const where = it.section === 'olimpiade'
       ? 'olimpiade ' + (topicLabels[it.topic] || it.topic)
+      : it.section === 'lomba'
+      ? 'soal lomba ' + (levelLabels[it.lombaLevel] || it.lombaLevel) + ' ' + (it.lombaYear || '')
       : 'kuliah ' + semText + ' ' + (jenisNames[it.jenis] || it.jenis);
     return normText([it.title, it.author, it.badge, it.subject, where].join(' '));
   }
 
   function renderItems() {
-    const list = document.getElementById('itemsList');
-    const found = document.getElementById('itemFound');
-    const raw = document.getElementById('itemSearch').value.trim();
+    const list = $('itemsList');
+    const found = $('itemFound');
+    const raw = $('itemSearch').value.trim();
     const words = normText(raw).split(/\s+/).filter(Boolean);
 
+    const bySec = activeSecFilter === 'all' ? currentItems : currentItems.filter(it => it.section === activeSecFilter);
     const items = words.length
-      ? currentItems.filter(it => { const t = searchText(it); return words.every(w => t.includes(w)); })
-      : currentItems;
+      ? bySec.filter(it => { const t = searchText(it); return words.every(w => t.includes(w)); })
+      : bySec;
 
-    found.hidden = !words.length;
+    found.hidden = !(words.length || activeSecFilter !== 'all');
     found.textContent = 'Menampilkan ' + items.length + ' dari ' + currentItems.length + ' materi';
 
     if (!currentItems.length) {
@@ -593,23 +1607,37 @@
       return;
     }
     if (!items.length) {
-      list.innerHTML = '<p style="color: var(--muted); margin: 0;">Tidak ada materi yang cocok dengan &ldquo;' + esc(raw) + '&rdquo;.</p>';
+      list.innerHTML = '<p style="color: var(--muted); margin: 0;">Tidak ada materi yang cocok' + (raw ? ' dengan &ldquo;' + esc(raw) + '&rdquo;' : '') + '.</p>';
       return;
     }
     list.innerHTML = items.map(it => {
       const semText = it.sem === 'luar' ? 'Di luar jurusan' : `Semester ${it.sem}`;
+      const badgeCls = it.section === 'lomba' ? 'badge lomba' : it.section === 'kuliah' ? 'badge kuliah' : 'badge';
+      const thumbColors = it.section === 'lomba' ? '--tc1:#6366f1;--tc2:#4f46e5;'
+        : it.section === 'kuliah' ? '--tc1:#0d9488;--tc2:#0284c7;'
+        : '--tc1:#0ea5e9;--tc2:#2563eb;';
+      const coverSrc = it.coverUrl ? safeUrl(it.coverUrl) : '';
       const tag = it.section === 'olimpiade'
         ? `Olimpiade &bull; ${esc(topicLabels[it.topic] || it.topic)}`
+        : it.section === 'lomba'
+        ? `Soal Lomba &bull; ${esc(levelLabels[it.lombaLevel] || it.lombaLevel || 'SMA')}${it.lombaYear ? ' &bull; ' + esc(it.lombaYear) : ''}`
         : `Kuliah &bull; ${esc(semText)} &bull; ${esc((it.jenis || '').toUpperCase())}`;
       return `
         <div class="item-row">
-          <div class="item-info">
-            <strong>${esc(it.title)}</strong>
-            <div class="item-meta">
-              <span class="badge">${tag}</span>
-              ${it.subject ? `<span>${esc(it.subject)}</span>` : ''}
-              ${it.author ? `<span>Oleh: ${esc(it.author)}</span>` : ''}
-              <a href="${esc(safeUrl(it.fileUrl))}" target="_blank" rel="noopener" style="color: var(--link);">Buka File &nearr;</a>
+          <div class="item-left">
+            <div class="item-thumb" style="${thumbColors}">
+              ${esc(it.badge || it.title.slice(0, 4).toUpperCase())}
+              ${coverSrc && coverSrc !== '#' ? `<img src="${esc(coverSrc)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+            </div>
+            <div class="item-info">
+              <strong>${esc(it.title)}</strong>
+              <div class="item-meta">
+                <span class="${badgeCls}">${tag}</span>
+                ${it.subject ? `<span>${esc(it.subject)}</span>` : ''}
+                ${it.author ? `<span>Oleh: ${esc(it.author)}</span>` : ''}
+                <a class="meta-link" href="${esc(safeUrl(it.fileUrl))}" target="_blank" rel="noopener">Buka File &nearr;</a>
+                ${it.solutionUrl ? `<a class="meta-link" href="${esc(safeUrl(it.solutionUrl))}" target="_blank" rel="noopener">Pembahasan &nearr;</a>` : ''}
+              </div>
             </div>
           </div>
           <div class="row-actions">
@@ -621,54 +1649,68 @@
     }).join('');
   }
 
-  document.getElementById('itemsList').addEventListener('click', e => {
+  $('itemsList').addEventListener('click', e => {
     const editBtn = e.target.closest('button[data-edit]');
-    if (editBtn) return editItem(Number(editBtn.dataset.edit));
+    if (editBtn) return editItem(Number(editBtn.dataset.edit), editBtn);
     const delBtn = e.target.closest('button[data-del]');
     if (delBtn) return delItem(Number(delBtn.dataset.del));
   });
 
-  document.getElementById('itemSearch').addEventListener('input', renderItems);
-  document.getElementById('itemSearch').addEventListener('keydown', e => {
+  $('itemSearch').addEventListener('input', renderItems);
+  $('itemSearch').addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.target.value = ''; renderItems(); }
   });
 
   async function delItem(id) {
     if (!confirm('Hapus materi ini beserta berkas yang diunggah?')) return;
-    const msg = document.getElementById('formMsg');
     try {
       await api('/api/admin/items/' + id, { method: 'DELETE' });
-      msg.className = 'msg ok';
-      msg.textContent = 'Materi berhasil dihapus.';
-      msg.hidden = false;
+      showMsg($('formMsg'), 'Materi berhasil dihapus.', false);
       loadItems();
     } catch (err) {
-      msg.className = 'msg err';
-      msg.textContent = err.message || 'Gagal menghapus materi';
-      msg.hidden = false;
+      showMsg($('formMsg'), err.message || 'Gagal menghapus materi', true);
     }
   }
 
-  // ----- Edit materi -----
-  const $ = id => document.getElementById(id);
+  // ----- Modal Edit Materi + Focus Management -----
   let editId = null;
+  let lastEditTrigger = null;
 
   function syncEditSection() {
-    const isKuliah = $('eSection').value === 'kuliah';
-    $('eTopicField').hidden = isKuliah;
+    const sec = $('eSection').value;
+    const isOlim = sec === 'olimpiade';
+    const isLomba = sec === 'lomba';
+    const isKuliah = sec === 'kuliah';
+    $('eTopicField').hidden = !isOlim;
+    $('eLombaLevelField').hidden = !isLomba;
+    $('eLombaYearField').hidden = !isLomba;
+    $('eLombaSolutionField').hidden = !isLomba;
     $('eSemField').hidden = !isKuliah;
     $('eJenisField').hidden = !isKuliah;
-    $('eSubjectField').hidden = !isKuliah;
+    $('eSubjectField').hidden = !(isKuliah || isLomba);
+    $('eSubjectLabel').textContent = isLomba ? 'Nama Ajang / Babak' : 'Nama Mata Kuliah';
+    $('eAuthorLabel').textContent = isLomba ? 'Penyelenggara / Tim Soal' : 'Penulis / Dosen';
   }
   $('eSection').addEventListener('change', syncEditSection);
 
-  function editItem(id) {
+  function editItem(id, triggerEl) {
     const it = currentItems.find(x => x.id === id);
     if (!it) return;
     editId = id;
+    lastEditTrigger = triggerEl || document.activeElement;
     $('editMsg').hidden = true;
     $('eSection').value = it.section;
     $('eTopic').value = it.topic || 'teobil';
+    $('eLombaLevel').value = it.lombaLevel || 'sma';
+    $('eLombaYear').value = it.lombaYear || '';
+    $('eCurrentSolution').hidden = !it.solutionUrl;
+    $('eCurrentSolution').href = it.solutionUrl ? safeUrl(it.solutionUrl) : '#';
+    $('eCurrentSolution').textContent = it.solutionUrl || '';
+    $('eNoSolution').hidden = !!it.solutionUrl;
+    $('eRemoveSolutionWrap').hidden = !it.solutionUrl;
+    $('eRemoveSolution').checked = false;
+    $('eSolFile').value = '';
+    $('eSolutionUrl').value = '';
     $('eSem').value = it.sem || '1';
     $('eJenis').value = it.jenis || 'buku';
     $('eSubject').value = it.subject || '';
@@ -687,12 +1729,17 @@
     $('eExternalUrl').value = '';
     syncEditSection();
     $('editModal').hidden = false;
+    $('eSection').focus();
   }
 
-  const closeEdit = () => { $('editModal').hidden = true; editId = null; };
+  function closeEdit() {
+    $('editModal').hidden = true;
+    editId = null;
+    if (lastEditTrigger && typeof lastEditTrigger.focus === 'function') lastEditTrigger.focus();
+  }
   $('eCancelBtn').addEventListener('click', closeEdit);
+  $('eCloseX').addEventListener('click', closeEdit);
   $('editModal').addEventListener('click', e => { if (e.target === $('editModal')) closeEdit(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('editModal').hidden) closeEdit(); });
 
   $('editForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -706,12 +1753,19 @@
       await configReady;
       const docFile = $('eDocFile').files[0];
       const coverFile = $('eCoverFile').files[0];
+      const solFile = $('eSection').value === 'lomba' ? $('eSolFile').files[0] : null;
       const link = $('eExternalUrl').value.trim();
+      const solLink = $('eSection').value === 'lomba' ? $('eSolutionUrl').value.trim() : '';
       if (docFile && link) throw new Error('Pilih salah satu: berkas baru ATAU link baru, jangan keduanya');
+      if (solFile && solLink) throw new Error('Pembahasan: pilih salah satu, berkas baru ATAU link baru');
 
       const payload = {
         section: $('eSection').value,
         topic: $('eTopic').value,
+        lombaLevel: $('eLombaLevel').value,
+        lombaYear: $('eLombaYear').value,
+        solutionUrl: solLink,
+        removeSolution: $('eRemoveSolution').checked && !solFile && !solLink,
         sem: $('eSem').value,
         jenis: $('eJenis').value,
         subject: $('eSubject').value,
@@ -731,58 +1785,231 @@
           btn.textContent = 'Mengunggah sampul...';
           payload.coverBlobUrl = await uploadToBlob(coverFile, 'cov', ['.jpg', '.jpeg', '.png', '.webp']);
         }
+        if (solFile) {
+          btn.textContent = 'Mengunggah pembahasan...';
+          payload.solutionBlobUrl = await uploadToBlob(solFile, 'sol', ['.pdf', '.ppt', '.pptx', '.zip']);
+        }
       } else {
         if (docFile) payload.fileData = await fileToBase64(docFile);
         if (coverFile) payload.coverData = await fileToBase64(coverFile);
+        if (solFile) payload.solutionData = await fileToBase64(solFile);
       }
 
       btn.textContent = 'Menyimpan...';
       await api('/api/admin/items/' + editId, { method: 'PUT', body: JSON.stringify(payload) });
       closeEdit();
-      const ok = $('formMsg');
-      ok.className = 'msg ok';
-      ok.textContent = 'Perubahan berhasil disimpan.';
-      ok.hidden = false;
+      showMsg($('formMsg'), 'Perubahan berhasil disimpan.', false);
       loadItems();
     } catch (err) {
-      msg.textContent = err.message;
-      msg.hidden = false;
+      showMsg(msg, err.message, true);
     } finally {
       btn.disabled = false;
       btn.textContent = 'Simpan Perubahan';
     }
   });
 
-  // Ganti password
-  document.getElementById('pwForm').addEventListener('submit', async e => {
+  // ----- Kelola Soal Pemanasan -----
+  let currentWarmups = [];
+  let editWarmupId = null;
+  let lastWarmupTrigger = null;
+
+  $('wuQuestion').addEventListener('input', () => renderMathPreview('wuQPreview', $('wuQuestion').value, 'Ketik pertanyaan di atas untuk melihat hasil render KaTeX...'));
+  $('wuSolution').addEventListener('input', () => renderMathPreview('wuSPreview', $('wuSolution').value, 'Ketik pembahasan di atas untuk melihat hasil render KaTeX...'));
+  window.addEventListener('load', () => {
+    if ($('wuQuestion').value) renderMathPreview('wuQPreview', $('wuQuestion').value, '');
+    if ($('wuSolution').value) renderMathPreview('wuSPreview', $('wuSolution').value, '');
+  });
+
+  async function loadWarmups() {
+    try {
+      const { warmups } = await api('/api/admin/warmups');
+      currentWarmups = warmups || [];
+      $('warmupCount').textContent = currentWarmups.length;
+      renderWarmups();
+    } catch (err) {
+      showMsg($('wuFormMsg'), err.message || 'Gagal memuat soal pemanasan', true);
+    }
+  }
+
+  function renderWarmups() {
+    const list = $('warmupsList');
+    if (!currentWarmups.length) {
+      list.innerHTML = '<p style="color: var(--muted); margin: 0;">Belum ada soal pemanasan di server. Beranda saat ini memakai 8 soal bawaan.</p>';
+      return;
+    }
+    list.innerHTML = currentWarmups.map(w => `
+      <div class="item-row">
+        <div class="item-info">
+          <strong>${esc(w.question)}</strong>
+          <div class="item-meta">
+            <span class="badge">${esc(w.topic)}</span>
+            <span>Jawaban: <b>${esc(w.answer)}</b></span>
+            ${w.solution ? '<span>Ada pembahasan</span>' : ''}
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn ghost small" data-edit-wu="${w.id}">Edit</button>
+          <button type="button" class="btn danger" data-del-wu="${w.id}">Hapus</button>
+        </div>
+      </div>
+    `).join('');
+    if (typeof window.renderMathInElement === 'function') {
+      window.renderMathInElement(list, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  }
+
+  $('warmupForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const msg = document.getElementById('pwMsg');
+    const btn = $('wuSubmitBtn');
+    const msg = $('wuFormMsg');
+    msg.hidden = true;
+    btn.disabled = true;
+    try {
+      await api('/api/admin/warmups', {
+        method: 'POST',
+        body: JSON.stringify({
+          topic: $('wuTopic').value,
+          answer: $('wuAnswer').value,
+          question: $('wuQuestion').value,
+          solution: $('wuSolution').value
+        })
+      });
+      e.target.reset();
+      renderMathPreview('wuQPreview', '', 'Ketik pertanyaan di atas untuk melihat hasil render KaTeX...');
+      renderMathPreview('wuSPreview', '', 'Ketik pembahasan di atas untuk melihat hasil render KaTeX...');
+      showMsg(msg, 'Soal pemanasan berhasil ditambahkan!', false);
+      loadWarmups();
+    } catch (err) {
+      showMsg(msg, err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  $('warmupsList').addEventListener('click', e => {
+    const editBtn = e.target.closest('button[data-edit-wu]');
+    if (editBtn) return openEditWarmup(Number(editBtn.dataset.editWu), editBtn);
+    const delBtn = e.target.closest('button[data-del-wu]');
+    if (delBtn) return deleteWarmup(Number(delBtn.dataset.delWu));
+  });
+
+  function openEditWarmup(id, triggerEl) {
+    const w = currentWarmups.find(x => x.id === id);
+    if (!w) return;
+    editWarmupId = id;
+    lastWarmupTrigger = triggerEl || document.activeElement;
+    $('editWuMsg').hidden = true;
+    $('ewTopic').value = w.topic || '';
+    $('ewAnswer').value = w.answer ?? '';
+    $('ewQuestion').value = w.question || '';
+    $('ewSolution').value = w.solution || '';
+    $('editWarmupModal').hidden = false;
+    $('ewTopic').focus();
+  }
+
+  function closeEditWarmup() {
+    $('editWarmupModal').hidden = true;
+    editWarmupId = null;
+    if (lastWarmupTrigger && typeof lastWarmupTrigger.focus === 'function') lastWarmupTrigger.focus();
+  }
+  $('ewCancelBtn').addEventListener('click', closeEditWarmup);
+  $('ewCloseX').addEventListener('click', closeEditWarmup);
+  $('editWarmupModal').addEventListener('click', e => { if (e.target === $('editWarmupModal')) closeEditWarmup(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (!$('editModal').hidden) closeEdit();
+      if (!$('editWarmupModal').hidden) closeEditWarmup();
+    }
+  });
+
+  $('editWarmupForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('ewSubmitBtn');
+    const msg = $('editWuMsg');
+    msg.hidden = true;
+    btn.disabled = true;
+    try {
+      await api('/api/admin/warmups/' + editWarmupId, {
+        method: 'PUT',
+        body: JSON.stringify({
+          topic: $('ewTopic').value,
+          answer: $('ewAnswer').value,
+          question: $('ewQuestion').value,
+          solution: $('ewSolution').value
+        })
+      });
+      closeEditWarmup();
+      showMsg($('wuFormMsg'), 'Soal pemanasan berhasil diperbarui.', false);
+      loadWarmups();
+    } catch (err) {
+      showMsg(msg, err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  async function deleteWarmup(id) {
+    if (!confirm('Hapus soal pemanasan ini?')) return;
+    try {
+      await api('/api/admin/warmups/' + id, { method: 'DELETE' });
+      showMsg($('wuFormMsg'), 'Soal pemanasan berhasil dihapus.', false);
+      loadWarmups();
+    } catch (err) {
+      showMsg($('wuFormMsg'), err.message || 'Gagal menghapus soal', true);
+    }
+  }
+
+  // Export cadangan JSON lokal
+  $('exportBtn').addEventListener('click', () => {
+    const dump = {
+      exportedAt: new Date().toISOString(),
+      items: currentItems,
+      warmups: currentWarmups
+    };
+    const a = document.createElement('a');
+    a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(dump, null, 2));
+    a.download = 'kokoweb-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  // Ganti password
+  $('pwForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('pwMsg');
     msg.hidden = true;
     try {
       await api('/api/admin/password', {
         method: 'POST',
-        body: JSON.stringify({ current: document.getElementById('curPw').value, next: document.getElementById('newPw').value })
+        body: JSON.stringify({ current: $('curPw').value, next: $('newPw').value })
       });
       e.target.reset();
-      msg.className = 'msg ok';
-      msg.textContent = 'Password admin berhasil diperbarui.';
-      msg.hidden = false;
+      showMsg(msg, 'Password admin berhasil diperbarui.', false);
     } catch (err) {
-      msg.className = 'msg err';
-      msg.textContent = err.message;
-      msg.hidden = false;
+      showMsg(msg, err.message, true);
     }
   });
 
-  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
   // Tema terang/gelap
   const root = document.documentElement;
-  root.dataset.theme = localStorage.getItem('theme') || 'light';
-  document.getElementById('themeBtn').addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    localStorage.setItem('theme', next);
+  function applyTheme(t) {
+    root.dataset.theme = t;
+    $('themeLabel').textContent = t === 'dark' ? 'Terang' : 'Gelap';
+    try { localStorage.setItem('theme', t); } catch (_) {}
+  }
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem('theme'); } catch (_) {}
+  applyTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  $('themeBtn').addEventListener('click', () => {
+    applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
   });
 
   init();

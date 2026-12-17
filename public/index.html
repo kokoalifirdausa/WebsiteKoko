@@ -5,249 +5,1574 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koko Ali Firdaus A - Matematika &amp; Olimpiade</title>
 <meta name="description" content="Website pribadi Koko Ali Firdaus Alfaridzi — repositori buku olimpiade matematika, arsip kuliah, proyek, dan CV.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233fa2bd'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23fff'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23fff'%3E%CF%80%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <style>
   :root {
-    --bg: #f6f8fb;
-    --text: #4a4a4f; --heading: #2d2d32; --muted: #6d6d73;
-    --line: #e2e8f0; --link: #3fa2bd; --photo-bg: #c70f0f; --field: #ffffff;
-    --dot-color: rgba(63, 162, 189, 0.14);
+    --bg: #eef3f9;
+    --bg-subtle: #e5ecf6;
+    --surface: rgba(255, 255, 255, 0.84);
+    --surface-solid: #ffffff;
+    --surface-raised: #ffffff;
+    --field: #f8fafd;
+    --text: #334155;
+    --heading: #0f172a;
+    --muted: #526277;
+    --line: rgba(148, 163, 184, 0.28);
+    --line-strong: rgba(100, 116, 139, 0.34);
+    --link: #0284c7;
+    --link-2: #6366f1;
+    --accent-soft: rgba(2, 132, 199, 0.11);
+    --photo-bg: #c70f0f;
+    --dot-color: rgba(14, 165, 233, 0.16);
+    --specular: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -8px rgba(15, 23, 42, 0.10), 0 20px 44px -18px rgba(2, 132, 199, 0.14);
+    --shadow-hover: 0 4px 10px rgba(15, 23, 42, 0.06), 0 18px 38px -10px rgba(15, 23, 42, 0.15), 0 22px 48px -16px rgba(99, 102, 241, 0.22);
+    --shadow-btn: 0 8px 20px -4px rgba(2, 132, 199, 0.42), 0 2px 6px rgba(99, 102, 241, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
   }
+
   :root[data-theme="dark"] {
-    --bg: #121316;
-    --text: #c9c9ce; --heading: #ececef; --muted: #9a9aa2;
-    --line: #27282e; --link: #62c0d8; --field: #1b1c21;
-    --dot-color: rgba(255, 255, 255, 0.07);
+    --bg: #0c0f17;
+    --bg-subtle: #141926;
+    --surface: rgba(22, 27, 40, 0.80);
+    --surface-solid: #161b28;
+    --surface-raised: #1c2233;
+    --field: #121723;
+    --text: #cbd5e1;
+    --heading: #f8fafc;
+    --muted: #94a3b8;
+    --line: rgba(148, 163, 184, 0.15);
+    --line-strong: rgba(148, 163, 184, 0.26);
+    --link: #38bdf8;
+    --link-2: #818cf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --dot-color: rgba(148, 163, 184, 0.10);
+    --specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.30), 0 14px 32px -10px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --shadow-hover: 0 6px 14px rgba(0, 0, 0, 0.38), 0 22px 46px -12px rgba(0, 0, 0, 0.65), 0 0 32px -10px rgba(56, 189, 248, 0.25);
+    --shadow-btn: 0 10px 24px -6px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
+
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
   body {
     margin: 0;
     color: var(--text);
-    font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 18px; line-height: 1.65;
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    line-height: 1.65;
     min-height: 100vh;
     background-color: var(--bg);
     background-image:
-      radial-gradient(circle at 12% 10%, rgba(63, 162, 189, 0.12) 0%, transparent 42%),
-      radial-gradient(circle at 88% 85%, rgba(123, 107, 224, 0.10) 0%, transparent 45%),
-      radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
-    background-size: 100% 100%, 100% 100%, 26px 26px;
-    background-position: 0 0, 0 0, var(--px, 0px) var(--py, 0px);
+      radial-gradient(ellipse 65% 50% at 8% 0%, rgba(14, 165, 233, 0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 55% 45% at 95% 12%, rgba(99, 102, 241, 0.16) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 78% 92%, rgba(236, 72, 153, 0.09) 0%, transparent 58%),
+      radial-gradient(var(--dot-color) 1.3px, transparent 1.3px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+    background-position: 0 0, 0 0, 0 0, var(--px, 0px) var(--py, 0px);
     background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
   }
+
+  :root[data-theme="dark"] body {
+    background-image:
+      radial-gradient(ellipse 65% 50% at 10% 0%, rgba(14, 165, 233, 0.16) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 45% at 92% 14%, rgba(99, 102, 241, 0.18) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 45% at 80% 95%, rgba(168, 85, 247, 0.11) 0%, transparent 60%),
+      radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  }
+
   a { color: var(--link); }
+
+  button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
 
   /* ---------- Navbar ---------- */
   header {
-    border-bottom: 1px solid var(--line);
     position: sticky;
     top: 0;
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    z-index: 10;
+    z-index: 30;
+    background: color-mix(in srgb, var(--surface-solid) 76%, transparent);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.08);
   }
-  .nav { max-width: 1040px; margin: 0 auto; padding: 0 24px; height: 70px; display: flex; align-items: center; gap: 24px; }
-  .brand { font-weight: 500; font-size: 1.15rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
-  .menu { display: flex; gap: 6px; margin: 0 auto; }
-  .menu button { background: none; border: 0; font: inherit; color: var(--muted); padding: 8px 14px; cursor: pointer; border-radius: 6px; }
-  .menu button:hover { color: var(--heading); }
-  .menu button[aria-current="page"] { color: var(--heading); font-weight: 500; }
-  button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-  .theme { background: none; border: 0; cursor: pointer; color: var(--muted); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
-  .theme svg { width: 24px; height: 24px; fill: currentColor; }
+
+  .nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.08rem;
+    letter-spacing: -0.015em;
+    color: var(--heading);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .menu {
+    display: flex;
+    gap: 4px;
+    margin: 0 auto;
+    padding: 5px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-subtle) 72%, transparent);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  }
+
+  .menu button {
+    background: transparent;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 7px 16px;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .menu button:hover {
+    color: var(--heading);
+    background: color-mix(in srgb, var(--surface-solid) 60%, transparent);
+  }
+
+  .menu button[aria-current="page"] {
+    color: var(--heading);
+    font-weight: 600;
+    background: var(--surface-solid);
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm), var(--specular);
+  }
+
+  .theme {
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    color: var(--heading);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-sm), var(--specular);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .theme:hover {
+    transform: translateY(-1px);
+    border-color: var(--link);
+    box-shadow: var(--shadow-card);
+  }
+
+  .theme:active { transform: scale(0.95); }
+  .theme svg { width: 20px; height: 20px; }
+  .theme .icon-sun { display: none; }
+  :root[data-theme="dark"] .theme .icon-sun { display: block; color: #fbbf24; }
+  :root[data-theme="dark"] .theme .icon-moon { display: none; }
 
   /* ---------- Layout ---------- */
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 24px 80px; display: grid; grid-template-columns: 230px 1fr; gap: 28px; }
-  aside { font-size: .95rem; }
-  .photo { width: 100%; aspect-ratio: 1 / 1.4; border-radius: 50%; background: var(--photo-bg); overflow: hidden; border: 6px solid var(--bg); outline: 1px solid var(--line); }
-  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  aside h1 { font-size: 1.35rem; font-weight: 500; color: var(--heading); margin: 22px 0 6px; line-height: 1.3; }
-  .bio { color: var(--muted); margin: 0 0 18px; line-height: 1.5; }
-  .meta { list-style: none; padding: 0; margin: 0 0 20px; }
-  .meta li { display: flex; gap: 10px; align-items: center; padding: 5px 0; color: var(--muted); }
-  .meta a { color: var(--muted); text-decoration: none; }
-  .meta a:hover { color: var(--link); }
-  .meta svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 24px 88px;
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
 
-  /* Kotak komentar */
-  .comment { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); max-width: 760px; }
-  .comment h3 { font-size: 1.5rem; font-weight: 500; color: var(--heading); margin: 0 0 18px; }
-  #disqus_thread .note { color: var(--muted); font-size: .95rem; margin: 0; }
-  .wrap.home .comment { display: none; }  /* komentar tidak tampil di Beranda */
+  /* ---------- Sidebar Profile Card ---------- */
+  aside {
+    position: sticky;
+    top: 94px;
+    font-size: 0.92rem;
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-card), var(--specular);
+    overflow: hidden;
+  }
 
-  /* Konten */
-  main h2 { font-size: 2.4rem; font-weight: 500; color: var(--heading); margin: 0 0 14px; line-height: 1.2; }
-  main section.block + section.block { margin-top: 56px; }
+  aside::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 76px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.18));
+    pointer-events: none;
+  }
+
+  .photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 4.8;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #dc2626, #991b1b);
+    overflow: hidden;
+    border: 3px solid var(--surface-solid);
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.28), 0 0 0 1px var(--line);
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .photo:hover img { transform: scale(1.03); }
+
+  aside h1 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--heading);
+    margin: 18px 0 4px;
+    line-height: 1.25;
+  }
+
+  .bio {
+    color: var(--muted);
+    margin: 0 0 16px;
+    line-height: 1.5;
+    font-size: 0.9rem;
+  }
+
+  .meta {
+    list-style: none;
+    padding: 14px 0 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 4px;
+  }
+
+  .meta li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 10px;
+    color: var(--muted);
+    transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  }
+
+  .meta li:has(a):hover {
+    background: var(--accent-soft);
+    color: var(--heading);
+    transform: translateX(2px);
+  }
+
+  .meta a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 500;
+    width: 100%;
+  }
+
+  .meta li:has(a):hover a { color: var(--link); }
+  .meta svg { width: 17px; height: 17px; fill: currentColor; flex: none; opacity: 0.85; }
+
+  /* ---------- Main Content ---------- */
+  main { min-width: 0; }
+
+  main h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--heading);
+    margin: 0 0 12px;
+    line-height: 1.18;
+  }
+
+  main section.block + section.block { margin-top: 44px; }
   main p { margin: 0 0 18px; max-width: 70ch; }
-  .topics { margin: 0 0 18px; padding-left: 1.3em; }
-  .topics li { padding: 4px 0; font-size: 1.15rem; }
-  .back { display: inline-block; margin-bottom: 22px; font-size: .95rem; color: var(--muted); text-decoration: none; }
-  .back:hover { color: var(--link); }
   .page[hidden] { display: none; }
-
-  /* ---------- Beranda ---------- */
-  .hero { padding: 4px 0 8px; position: relative; }
-  .hero > *:not(.floaters) { position: relative; z-index: 1; }
-  .eyebrow { display: inline-block; font-size: .82rem; font-weight: 500; letter-spacing: .02em; color: var(--link);
-    background: color-mix(in srgb, var(--link) 12%, transparent); border-radius: 999px; padding: 6px 14px; margin-bottom: 18px; }
-  .hero-title { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.14; font-weight: 500; margin: 0 0 16px; color: var(--heading); }
-  .hero-title span { background: linear-gradient(90deg, #3fa2bd, #7b6be0, #c70f0f); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 56ch; margin: 0 0 26px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
-  .btn { display: inline-block; padding: 12px 24px; border-radius: 999px; font: inherit; font-weight: 500; font-size: 1rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn.primary { background: linear-gradient(90deg, #3fa2bd, #7b6be0); color: #fff; box-shadow: 0 6px 18px rgba(63,162,189,.35); }
-  .btn.ghost { color: var(--heading); border-color: var(--line); background: transparent; }
-  .section-label { font-size: .82rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
-  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 40px; }
-  .card { display: block; text-decoration: none; color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--bg); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-  .card:hover { transform: translateY(-4px); border-color: var(--link); box-shadow: 0 12px 28px rgba(20,40,60,.12); }
-  .card .ico { font-size: 1.8rem; line-height: 1; margin-bottom: 10px; display: block; }
-  .card strong { display: block; font-size: 1.15rem; font-weight: 500; color: var(--heading); margin-bottom: 4px; }
-  .card .d { font-size: .95rem; color: var(--muted); line-height: 1.5; display: block; }
-  .warmup { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: var(--field); }
-  .warmup .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; color: var(--heading); }
-  .warmup .wtag { font-size: .85rem; color: var(--link); text-decoration: none; border: 1px solid var(--link); border-radius: 999px; padding: 3px 12px; }
-  .warmup .q { font-size: 1.3rem; color: var(--heading); margin: 0 0 18px; max-width: none; }
-  .warmup .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .warmup input { font: inherit; padding: 10px 14px; width: 150px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
-  .warmup .btn { padding: 10px 20px; font-size: .95rem; }
-  .warmup #wuMsg { margin: 14px 0 0; min-height: 1.6em; font-weight: 500; }
-  .warmup #wuSol { margin: 8px 0 0; color: var(--muted); }
-  .page { animation: fadeUp .35s ease; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .page { animation: fadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .page { animation: none; } }
 
-  /* ---------- Hero hidup + pencarian ---------- */
-  .floaters { position: absolute; inset: -30px -10px 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--heading);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm), var(--specular);
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .back:hover {
+    color: var(--link);
+    border-color: var(--link);
+    transform: translateX(-2px);
+  }
+
+  /* ---------- Hero (Beranda) ---------- */
+  .hero {
+    position: relative;
+    padding: 32px;
+    margin-bottom: 28px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card), var(--specular);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0ea5e9, #6366f1, #ec4899);
+    opacity: 0.85;
+  }
+
+  .hero > *:not(.floaters) { position: relative; z-index: 2; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--link);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--link) 24%, transparent);
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+  }
+
+  .eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--link);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--link) 25%, transparent);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.1vw, 3.05rem);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 14px;
+    color: var(--heading);
+  }
+
+  .hero-title span {
+    background: linear-gradient(115deg, #0284c7 0%, #4f46e5 52%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  :root[data-theme="dark"] .hero-title span {
+    background: linear-gradient(115deg, #38bdf8 0%, #818cf8 52%, #e879f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .typing {
+    font-size: 1.08rem;
+    color: var(--muted);
+    margin: 0 0 10px;
+    min-height: 1.7em;
+  }
+
+  .typing b { color: var(--link); font-weight: 600; }
+  .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--link); margin-left: 2px; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-sub {
+    font-size: 1.03rem;
+    color: var(--muted);
+    max-width: 54ch;
+    margin: 0 0 24px;
+  }
+
+  /* Search Command Bar */
+  .search { position: relative; max-width: 540px; margin: 0 0 24px; z-index: 12 !important; }
+
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-ico {
+    position: absolute;
+    left: 18px;
+    width: 19px;
+    height: 19px;
+    color: var(--muted);
+    pointer-events: none;
+    transition: color 0.16s ease;
+  }
+
+  .search:focus-within .search-ico { color: var(--link); }
+
+  .search input {
+    width: 100%;
+    font: inherit;
+    font-size: 0.96rem;
+    padding: 13px 20px 13px 46px;
+    color: var(--heading);
+    background: var(--surface-solid);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm), inset 0 2px 4px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .search input::placeholder { color: var(--muted); }
+
+  .search input:focus {
+    outline: none;
+    border-color: var(--link);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--link) 18%, transparent), var(--shadow-card);
+  }
+
+  .results {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 10px);
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    background: var(--surface-solid);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow: var(--shadow-hover);
+    max-height: 340px;
+    overflow-y: auto;
+    z-index: 40;
+  }
+
+  .results[hidden] { display: none; }
+
+  .results a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.14s ease, transform 0.14s ease;
+  }
+
+  .results a:hover, .results a:focus-visible {
+    background: var(--accent-soft);
+    transform: translateX(2px);
+  }
+
+  .results .r-title { display: block; color: var(--heading); font-weight: 600; font-size: 0.96rem; }
+  .results .r-sub { display: block; color: var(--muted); font-size: 0.83rem; }
+  .results .r-none { padding: 12px 14px; color: var(--muted); font-size: 0.92rem; }
+
+  /* Tactile Buttons */
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(0.98); }
+
+  .btn.primary {
+    background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+    color: #ffffff;
+    box-shadow: var(--shadow-btn);
+  }
+
+  .btn.primary:hover {
+    box-shadow: 0 12px 26px -4px rgba(79, 70, 229, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .btn.ghost {
+    color: var(--heading);
+    border-color: var(--line-strong);
+    background: var(--surface-solid);
+    box-shadow: var(--shadow-sm), var(--specular);
+  }
+
+  .btn.ghost:hover {
+    border-color: var(--link);
+    color: var(--link);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Floating math symbols */
+  .floaters { position: absolute; inset: -20px -10px 0; overflow: hidden; pointer-events: none; z-index: 1; }
   .floaters span {
     position: absolute; bottom: -40px; left: var(--x);
     font-size: var(--s); color: var(--link); opacity: 0;
+    font-family: Georgia, serif;
     animation: floatUp var(--d) linear var(--delay) infinite;
   }
   @keyframes floatUp {
     0%   { transform: translateY(0) rotate(0); opacity: 0; }
-    10%  { opacity: .18; }
-    90%  { opacity: .18; }
-    100% { transform: translateY(-520px) rotate(40deg); opacity: 0; }
+    12%  { opacity: 0.16; }
+    88%  { opacity: 0.16; }
+    100% { transform: translateY(-480px) rotate(36deg); opacity: 0; }
   }
-
-  .typing { font-size: 1.15rem; color: var(--muted); margin: 0 0 18px; min-height: 1.7em; }
-  .typing b { color: var(--link); font-weight: 500; }
-  .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--link); margin-left: 2px; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  .search { position: relative; max-width: 520px; margin: 0 0 26px; z-index: 5 !important; }
-  .search input {
-    width: 100%; font: inherit; padding: 13px 20px; color: var(--text);
-    background: var(--field); border: 1px solid var(--line); border-radius: 999px;
-  }
-  .results {
-    position: absolute; left: 0; right: 0; top: calc(100% + 8px); list-style: none; margin: 0; padding: 6px;
-    background: var(--field); border: 1px solid var(--line); border-radius: 16px;
-    box-shadow: 0 12px 28px rgba(20,40,60,.15); max-height: 340px; overflow-y: auto;
-  }
-  .results[hidden] { display: none; }
-  .results a { display: block; padding: 10px 14px; border-radius: 10px; text-decoration: none; color: var(--text); }
-  .results a:hover, .results a:focus-visible { background: var(--line); }
-  .results .r-title { display: block; color: var(--heading); font-weight: 500; font-size: 1rem; }
-  .results .r-sub { display: block; color: var(--muted); font-size: .85rem; }
-  .results .r-none { padding: 12px 14px; color: var(--muted); }
-
   @media (prefers-reduced-motion: reduce) { .floaters { display: none; } .caret { animation: none; } }
 
-  /* ---------- Soal pemanasan + Terbaru ---------- */
-  .warmup { margin-bottom: 40px; }
-  .warmup .wtag { cursor: default; }
-  .warmup #wuMsg.ok { color: #2e9e5b; }
-  .warmup #wuMsg.bad { color: #d1453b; }
-  .recent { grid-template-columns: repeat(3, 1fr); }
-  .recent .card { padding: 16px; }
-  .recent .card strong { font-size: 1.02rem; line-height: 1.35; }
-  @media (max-width: 800px) { .recent { grid-template-columns: 1fr; } }
+  /* ---------- Section Labels & Quick Bento ---------- */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
 
-  /* ---------- Kartu buku ---------- */
-  .books { list-style: none; padding: 0; margin: 8px 0 18px; display: grid; gap: 20px;
-           grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
-  .book-card { display: flex; flex-direction: column; background: var(--field);
-               border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
-               transition: transform .15s, box-shadow .15s; }
-  .book-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
-  .book-cover { position: relative; aspect-ratio: 3 / 4; display: grid; place-items: center;
-                background: linear-gradient(135deg, #3fa2bd, #2b6f8a); color: #fff;
-                font-size: 2.2rem; font-weight: 500; text-align: center; padding: 10px; }
-  .book-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .book-body { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 16px; }
-  .book-card .book-title { font-size: 1.05rem; font-weight: 500; color: var(--heading); line-height: 1.35; }
-  .book-card .book-author { color: var(--muted); font-size: .88rem; margin: 4px 0 14px; line-height: 1.4; }
-  .btn-book { margin-top: auto; text-align: center; text-decoration: none; font-size: .9rem;
-              padding: 8px 12px; border-radius: 8px; background: var(--link); color: #fff; }
-  .btn-book:hover { opacity: .88; }
-  :root[data-theme="dark"] .btn-book { color: #17181b; }
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+
+  .section-head .section-label { margin: 0; }
+
+  /* ---------- Soal Pemanasan (Interactive Tactile Widget) ---------- */
+  .warmup {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 26px 28px;
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-card), var(--specular);
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+
+  .warmup::after {
+    content: "∑";
+    position: absolute;
+    right: 22px;
+    bottom: -18px;
+    font-family: Georgia, serif;
+    font-size: 7.5rem;
+    line-height: 1;
+    color: var(--link);
+    opacity: 0.055;
+    pointer-events: none;
+  }
+
+  .warmup .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    color: var(--heading);
+  }
+
+  .warmup-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .warmup-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.2));
+    color: var(--link);
+    border: 1px solid color-mix(in srgb, var(--link) 25%, transparent);
+  }
+
+  .warmup .wtag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--link);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--link) 30%, transparent);
+    border-radius: 999px;
+    padding: 4px 12px;
+    cursor: default;
+  }
+
+  .warmup .q {
+    font-size: 1.18rem;
+    font-weight: 500;
+    color: var(--heading);
+    margin: 0 0 18px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--bg-subtle) 65%, transparent);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
+    max-width: none;
+  }
+
+  .warmup .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; position: relative; z-index: 1; }
+
+  .warmup input {
+    font: inherit;
+    padding: 10px 14px;
+    width: 170px;
+    color: var(--heading);
+    background: var(--surface-solid);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04);
+  }
+
+  .warmup .btn { padding: 10px 18px; font-size: 0.92rem; }
+  .warmup #wuMsg { margin: 14px 0 0; min-height: 1.5em; font-weight: 600; font-size: 0.95rem; }
+  .warmup #wuMsg.ok { color: #16a34a; }
+  :root[data-theme="dark"] .warmup #wuMsg.ok { color: #4ade80; }
+  .warmup #wuMsg.bad { color: #dc2626; }
+  :root[data-theme="dark"] .warmup #wuMsg.bad { color: #f87171; }
+
+  .warmup #wuSol {
+    margin: 12px 0 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--link);
+    color: var(--heading);
+    font-size: 0.94rem;
+  }
+
+  /* ---------- Cards & Bento Grids ---------- */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-card), var(--specular);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--link) 60%, transparent);
+    box-shadow: var(--shadow-hover), var(--specular);
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.16));
+    color: var(--link);
+    border: 1px solid color-mix(in srgb, var(--link) 25%, transparent);
+    box-shadow: var(--specular);
+  }
+
+  .card-icon svg { width: 22px; height: 22px; }
+  .card strong { font-family: var(--font-display); display: block; font-size: 1.12rem; font-weight: 700; color: var(--heading); margin-bottom: 6px; }
+  .card .d { font-size: 0.92rem; color: var(--muted); line-height: 1.55; display: block; }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .card-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    color: var(--muted);
+    border: 1px solid var(--line);
+  }
+
+  /* Quick Explore Bento on Home */
+  .bento-explore {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .bento-tile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card), var(--specular);
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .bento-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--link);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .bento-tile .b-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--link);
+  }
+
+  .bento-tile strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--heading);
+  }
+
+  .bento-tile span {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .bento-tile .b-arrow {
+    margin-left: auto;
+    color: var(--muted);
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+
+  .bento-tile:hover .b-arrow {
+    transform: translateX(4px);
+    color: var(--link);
+  }
+
+  .recent { grid-template-columns: repeat(3, 1fr); }
+  .recent .card { padding: 18px; }
+  .recent .card strong { font-size: 1rem; line-height: 1.35; }
+  @media (max-width: 860px) { .recent { grid-template-columns: 1fr; } }
+
+  /* ---------- Olimpiade Topic Bento Grid ---------- */
+  .page-intro {
+    color: var(--muted);
+    margin: 0 0 22px;
+    font-size: 1rem;
+  }
+
+  .topic-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .topic-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card), var(--specular);
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
+  }
+
+  .topic-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--tc, var(--link));
+    opacity: 0.85;
+  }
+
+  .topic-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--tc, var(--link));
+    box-shadow: var(--shadow-hover), var(--specular);
+  }
+
+  .topic-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--tc, var(--link)) 14%, transparent);
+    color: var(--tc, var(--link));
+    border: 1px solid color-mix(in srgb, var(--tc, var(--link)) 28%, transparent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  .topic-info { min-width: 0; flex: 1; }
+  .topic-info strong {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+
+  .topic-info .t-desc {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  .topic-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--tc, var(--link));
+    background: color-mix(in srgb, var(--tc, var(--link)) 11%, transparent);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .topic-arrow {
+    color: var(--muted);
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+
+  .topic-card:hover .topic-arrow {
+    transform: translateX(4px);
+    color: var(--tc, var(--link));
+  }
+
+  .callout-card {
+    padding: 22px 24px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card), var(--specular);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .callout-card p { margin: 0; color: var(--muted); }
+
+  /* ---------- Soal Soal Lomba (Filter + Kartu Arsip Kompetisi) ---------- */
+  .lomba-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card), var(--specular);
+  }
+
+  .lomba-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .lomba-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 20px 18px 24px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card), var(--specular);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
+  }
+
+  .lomba-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--lc, var(--link));
+    opacity: 0.9;
+  }
+
+  .lomba-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--lc, var(--link)) 55%, transparent);
+    box-shadow: var(--shadow-hover), var(--specular);
+  }
+
+  .lomba-card[hidden] { display: none; }
+
+  .lomba-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .lomba-emblem {
+    position: relative;
+    width: 54px;
+    height: 68px;
+    border-radius: 12px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--lc, var(--link)) 86%, #fff), var(--lc, var(--link)));
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+    text-align: center;
+    padding: 6px;
+    box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--lc, var(--link)) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+  }
+
+  .lomba-emblem img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lomba-head { min-width: 0; flex: 1; }
+
+  .lomba-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .lomba-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.5;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  .lomba-pill.lvl {
+    background: color-mix(in srgb, var(--lc, var(--link)) 14%, transparent);
+    color: var(--lc, var(--link));
+    border: 1px solid color-mix(in srgb, var(--lc, var(--link)) 28%, transparent);
+  }
+
+  .lomba-pill.yr {
+    background: var(--bg-subtle);
+    color: var(--heading);
+    border: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lomba-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--heading);
+    line-height: 1.32;
+  }
+
+  .lomba-sub {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+
+  .lomba-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .lomba-actions .btn-book {
+    margin-top: 0;
+    flex: 1 1 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-sol {
+    flex: 0 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 10px;
+    color: var(--heading);
+    background: var(--surface-solid);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-sm), var(--specular);
+    transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .btn-sol:hover {
+    transform: translateY(-1px);
+    border-color: var(--link);
+    color: var(--link);
+  }
+
+  @media (max-width: 680px) {
+    .lomba-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Kartu Buku (3D Cover Depth) ---------- */
+  .books {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 18px;
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  }
+
+  .books:empty::after {
+    content: "Belum ada buku di topik ini. Tambahkan melalui Panel Admin.";
+    grid-column: 1 / -1;
+    padding: 28px 22px;
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--line-strong);
+    background: color-mix(in srgb, var(--surface) 65%, transparent);
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .book-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card), var(--specular);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+
+  .book-card:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--link) 55%, transparent);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .book-cover {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #0ea5e9 0%, #2563eb 55%, #4f46e5 100%);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: center;
+    padding: 14px;
+    overflow: hidden;
+  }
+
+  /* 3D book spine & specular gloss */
+  .book-cover::after,
+  .file-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.24) 0%, rgba(255, 255, 255, 0.18) 5%, rgba(0, 0, 0, 0.08) 9%, transparent 18%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.18) 0%, transparent 45%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .book-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .book-body { display: flex; flex-direction: column; flex: 1; padding: 15px 16px 16px; }
+  .book-card .book-title { font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; color: var(--heading); line-height: 1.35; }
+  .book-card .book-author { color: var(--muted); font-size: 0.85rem; margin: 4px 0 14px; line-height: 1.4; }
+
+  .btn-book {
+    margin-top: auto;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+
+  .btn-book:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.36);
+    transform: translateY(-1px);
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  .card-actions .btn-book {
+    margin-top: 0;
+    flex: 1;
+  }
+
+  .btn-bm {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-solid);
+    color: var(--muted);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .btn-bm:hover { transform: translateY(-1px); border-color: var(--link); color: var(--link); }
+  .btn-bm[aria-pressed="true"] {
+    color: #d97706;
+    border-color: rgba(217, 119, 6, 0.45);
+    background: rgba(217, 119, 6, 0.12);
+  }
+  .btn-bm svg { width: 17px; height: 17px; }
+
+  .bm-card { position: relative; padding-right: 46px !important; }
+  .bm-remove {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg-subtle);
+    color: var(--muted);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  .bm-remove:hover { color: #dc2626; border-color: #dc2626; }
+
+  .warmup .q .katex, #wuSol .katex { font-size: 1.04em; }
 
   /* ---------- Kuliah: filter + daftar file ---------- */
-  .filters { display: grid; gap: 10px; margin: 6px 0 18px; }
+  .filters {
+    display: grid;
+    gap: 12px;
+    margin: 6px 0 18px;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card), var(--specular);
+  }
+
   .frow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .flabel { width: 74px; font-size: .85rem; color: var(--muted); }
-  .chip { font: inherit; font-size: .9rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line);
-          background: transparent; color: var(--text); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
-  .chip:hover { border-color: var(--link); }
-  .chip[aria-pressed="true"] { background: var(--link); border-color: var(--link); color: #fff; }
-  :root[data-theme="dark"] .chip[aria-pressed="true"] { color: #17181b; }
-  .count { font-size: .9rem; color: var(--muted); margin: 0 0 14px; }
-  .files { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 16px;
-           grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-  .file-card { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--field);
-               border: 1px solid var(--line); border-radius: 12px; transition: transform .15s, box-shadow .15s; }
-  .file-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+  .flabel { width: 78px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+
+  .chip {
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-solid);
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+  }
+
+  .chip:hover { border-color: var(--link); color: var(--link); transform: translateY(-1px); }
+
+  .chip[aria-pressed="true"] {
+    background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+    border-color: transparent;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .count { font-size: 0.88rem; font-weight: 500; color: var(--muted); margin: 0 0 14px; }
+
+  .files {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  }
+
+  .file-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card), var(--specular);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    overflow: hidden;
+  }
+
+  .file-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--link) 55%, transparent);
+    box-shadow: var(--shadow-hover);
+  }
+
   .file-card[hidden] { display: none; }
   .file-labels { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-  .file-labels span { font-size: .75rem; line-height: 1.6; padding: 1px 10px; border-radius: 999px; }
-  .lbl-sem { border: 1px solid var(--link); color: var(--link); }
-  .lbl-jenis { background: var(--line); color: var(--heading); }
-  .file-title { font-size: 1.05rem; font-weight: 500; color: var(--heading); line-height: 1.35; }
-  .file-sub { font-size: .88rem; color: var(--muted); margin-bottom: 12px; }
-  .file-card .btn-book { margin-top: auto; }
-  /* Sampul dan penulis (opsional) */
-  .file-card { overflow: hidden; }
-  .file-cover { position: relative; aspect-ratio: 3 / 4; display: grid; place-items: center;
-                margin: -16px -16px 14px; padding: 10px; text-align: center;
-                background: linear-gradient(135deg, #3fa2bd, #2b6f8a); color: #fff;
-                font-size: 2rem; font-weight: 500; }
-  .file-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .file-author { font-size: .88rem; color: var(--muted); line-height: 1.4; margin-bottom: 2px; }
-  .empty { color: var(--muted); }
+  .file-labels span { font-size: 0.74rem; font-weight: 600; line-height: 1.5; padding: 2px 10px; border-radius: 999px; }
+  .lbl-sem { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--link) 30%, transparent); color: var(--link); }
+  .lbl-jenis { background: var(--bg-subtle); border: 1px solid var(--line); color: var(--heading); }
+  .file-title { font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; color: var(--heading); line-height: 1.35; }
+  .file-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+  .file-card .card-actions { margin-top: auto; }
 
-  /* ---------- CV ---------- */
-  .cv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .file-cover {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    display: grid;
+    place-items: center;
+    margin: -16px -16px 14px;
+    padding: 12px;
+    text-align: center;
+    background: linear-gradient(145deg, #0ea5e9 0%, #2563eb 55%, #4f46e5 100%);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    overflow: hidden;
+  }
+
+  .file-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .file-author { font-size: 0.85rem; color: var(--muted); line-height: 1.4; margin-bottom: 2px; }
+
+  .empty {
+    padding: 26px 20px;
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--line-strong);
+    background: color-mix(in srgb, var(--surface) 65%, transparent);
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- CV (Elevated Timeline & Achievement Cards) ---------- */
+  .cv-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 24px 26px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card), var(--specular);
+    margin-bottom: 18px;
+  }
+
   .cv-head h2 { margin-bottom: 4px; }
-  .cv-role { color: var(--muted); margin: 0 0 12px; }
-  .cv-print { font: inherit; font-size: .95rem; padding: 9px 18px; border: 0; border-radius: 8px; cursor: pointer; background: var(--link); color: #fff; }
-  .cv-print:hover { opacity: .88; }
-  :root[data-theme="dark"] .cv-print { color: #17181b; }
-  .cv-contact { list-style: none; padding: 0 0 18px; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: .95rem; color: var(--muted); border-bottom: 1px solid var(--line); }
-  .cv-contact a { color: var(--muted); }
-  .cv-contact a:hover { color: var(--link); }
-  .cv-sec { font-size: 1.15rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--link); margin: 32px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-  .cv-item { display: grid; grid-template-columns: 150px 1fr; gap: 6px 20px; margin-bottom: 18px; }
-  .cv-date { font-size: .92rem; color: var(--muted); padding-top: 3px; }
-  .cv-body strong { display: block; color: var(--heading); font-weight: 500; font-size: 1.08rem; }
-  .cv-sub { display: block; color: var(--muted); font-size: .95rem; margin-bottom: 4px; }
-  .cv-body p { margin: 4px 0 0; font-size: .98rem; }
-  .cv-skills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .cv-skills li { font-size: .92rem; padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--field); }
+  .cv-role { color: var(--muted); margin: 0 0 12px; font-weight: 500; }
+
+  .cv-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+    color: #fff;
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .cv-print:hover { transform: translateY(-2px); }
+  .cv-print:active { transform: scale(0.98); }
+
+  .cv-contact {
+    list-style: none;
+    padding: 14px 0 0;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+
+  .cv-contact a { color: var(--link); text-decoration: none; font-weight: 500; }
+  .cv-contact a:hover { text-decoration: underline; }
+
+  .cv-summary {
+    padding: 20px 24px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm), var(--specular);
+    margin: 0 0 8px;
+    max-width: none;
+  }
+
+  .cv-sec {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--link);
+    margin: 30px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cv-timeline {
+    position: relative;
+    display: grid;
+    gap: 12px;
+  }
+
+  .cv-item {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 6px 20px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm), var(--specular);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .cv-item:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--link) 45%, transparent);
+    box-shadow: var(--shadow-card);
+  }
+
+  .cv-date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--link);
+    padding-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cv-body strong { display: block; color: var(--heading); font-weight: 600; font-size: 1.03rem; }
+  .cv-sub { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+  .cv-body p { margin: 6px 0 0; font-size: 0.93rem; color: var(--text); }
+
+  .cv-skills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cv-skills li {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 7px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface-solid);
+    color: var(--heading);
+    box-shadow: var(--shadow-sm), var(--specular);
+  }
+
+  /* Kotak komentar */
+  .comment {
+    margin-top: 48px;
+    padding: 26px 28px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card), var(--specular);
+    max-width: 780px;
+  }
+
+  .comment h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--heading); margin: 0 0 18px; }
+  #disqus_thread .note { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  .wrap.home .comment { display: none; }
 
   /* Cetak / simpan PDF: hanya isi halaman, warna terang */
   @media print {
-    :root, :root[data-theme="dark"] { --bg: #fff; --text: #222; --heading: #000; --muted: #555; --line: #ccc; --link: #1a6f86; --field: #fff; }
+    :root, :root[data-theme="dark"] {
+      --bg: #fff; --surface: #fff; --surface-solid: #fff; --text: #222;
+      --heading: #000; --muted: #555; --line: #ccc; --link: #1a6f86; --field: #fff;
+      --shadow-sm: none; --shadow-card: none; --shadow-hover: none; --specular: none;
+    }
     header, aside, .comment, .cv-print, body::before { display: none !important; }
-    body { font-size: 11.5pt; line-height: 1.5; }
+    body { font-size: 11.5pt; line-height: 1.5; background: #fff !important; }
     .wrap { display: block; margin: 0; padding: 0; max-width: none; }
     .page { animation: none; }
-    main h2 { font-size: 24pt; }
+    .cv-head, .cv-summary, .cv-item { border: 0; padding-left: 0; padding-right: 0; box-shadow: none; background: #fff; }
+    main h2 { font-size: 22pt; }
     a { color: inherit; text-decoration: none; }
     .cv-item { break-inside: avoid; }
     .cv-sec { break-after: avoid; }
@@ -255,27 +1580,42 @@
   @media (max-width: 600px) { .cv-item { grid-template-columns: 1fr; } }
 
   /* ---------- Mobile ---------- */
-  @media (max-width: 800px) {
-    body { font-size: 16.5px; }
-    .nav { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 4px 12px; }
-    .menu { order: 3; width: 100%; overflow-x: auto; margin: 0; }
+  @media (max-width: 860px) {
+    body { font-size: 16px; }
+    .nav { flex-wrap: wrap; height: auto; padding: 12px 16px; gap: 10px 12px; }
+    .menu { order: 3; width: 100%; overflow-x: auto; margin: 0; justify-content: flex-start; }
     .theme { margin-left: auto; }
-    .wrap { grid-template-columns: 1fr; padding: 28px 16px 60px; }
-    aside { display: grid; grid-template-columns: 110px 1fr; gap: 0 18px; align-items: center; }
-    .photo { grid-row: span 2; }
+    .wrap { grid-template-columns: 1fr; padding: 24px 16px 64px; gap: 24px; }
+    aside {
+      position: static;
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0 18px;
+      align-items: center;
+      padding: 18px;
+    }
+    aside::before { height: 54px; }
+    .photo { grid-row: span 2; aspect-ratio: 1 / 1.15; border-radius: 16px; }
     aside h1 { margin-top: 0; }
-    .meta { grid-column: 1 / -1; }
-    .meta { margin-top: 14px; }
-    main h2 { font-size: 2rem; }
+    .meta { grid-column: 1 / -1; margin-top: 14px; }
+    .hero { padding: 24px 20px; }
+    .warmup { padding: 20px; }
+    .comment { padding: 20px; }
   }
-  @media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }
+
+  @media (max-width: 600px) {
+    .cards, .bento-explore, .topic-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 
 <header>
   <nav class="nav" aria-label="Navigasi utama">
-    <a class="brand" href="#beranda" data-page="beranda">Koko's Homepage</a>
+    <a class="brand" href="#beranda" data-page="beranda">
+      <span class="brand-mark" aria-hidden="true">&pi;</span>
+      <span>Koko's Homepage</span>
+    </a>
     <div class="menu">
       <button data-page="beranda" aria-current="page">Beranda</button>
       <button data-page="Olimpiade">Olimpiade</button>
@@ -283,8 +1623,9 @@
       <button data-page="proyek">Proyek</button>
       <button data-page="cv">CV</button>
     </div>
-    <button class="theme" id="themeBtn" aria-label="Ganti tema terang/gelap">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9.4 5.5v-3l-2.6-.9a7.7 7.7 0 00-.8-1.9l1.2-2.5-2.1-2.1-2.5 1.2a7.7 7.7 0 00-1.9-.8L12.8 2h-3l-.9 2.6c-.7.2-1.3.5-1.9.8L4.5 4.2 2.4 6.3l1.2 2.5c-.3.6-.6 1.2-.8 1.9L.2 11.5v3l2.6.9c.2.7.5 1.3.8 1.9l-1.2 2.5 2.1 2.1 2.5-1.2c.6.3 1.2.6 1.9.8l.9 2.6h3l.9-2.6c.7-.2 1.3-.5 1.9-.8l2.5 1.2 2.1-2.1-1.2-2.5c.3-.6.6-1.2.8-1.9l2.6-.9z"/></svg>
+    <button class="theme" id="themeBtn" aria-label="Ganti tema terang/gelap" title="Ganti tema terang/gelap">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
     </button>
   </nav>
 </header>
@@ -310,7 +1651,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7v2h20V7L12 2zM4 11v7h3v-7H4zm6.5 0v7h3v-7h-3zM17 11v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg>
         Universitas Negeri Malang
       </li>
-
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5v14h20V5H2zm10 8L4 7h16l-8 6z"/></svg>
         <a href="mailto:kokoalifirdausa@gmail.com">Email</a>
@@ -340,25 +1680,39 @@
     <div class="page" id="beranda">
       <section class="hero">
         <div class="floaters" id="floaters" aria-hidden="true"></div>
-        <span class="eyebrow">Mathematics undergraduate &amp; olympiad coach</span>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Mathematics undergraduate &amp; olympiad coach</span>
         <h1 class="hero-title">Jelajahi <span>keindahan matematika</span>, satu soal pada satu waktu.</h1>
         <p class="typing">Sekarang membahas: <b id="typed"></b><span class="caret" aria-hidden="true"></span></p>
-        <p class="hero-sub">Buku olimpiade, arsip kuliah, dan proyek &mdash; semuanya ada di sini.</p>
+        <p class="hero-sub">Buku olimpiade, arsip kuliah, dan proyek &mdash; semuanya tertata rapi dan siap dieksplorasi.</p>
 
         <div class="search">
-          <input id="q" type="search" placeholder="Cari buku atau soal… (mis. geometri, polya)" autocomplete="off" aria-label="Cari materi">
+          <div class="search-wrap">
+            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="q" type="search" placeholder="Cari buku atau soal… (mis. geometri, polya)" autocomplete="off" aria-label="Cari materi">
+          </div>
           <ul class="results" id="results" hidden></ul>
         </div>
 
         <div class="cta">
-          <a class="btn primary" href="#Olimpiade" data-page="Olimpiade">Mulai Jelajahi Buku</a>
+          <a class="btn primary" href="#Olimpiade" data-page="Olimpiade">
+            <span>Mulai Jelajahi Buku</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
           <a class="btn ghost" href="#proyek" data-page="proyek">Lihat Proyek</a>
         </div>
       </section>
 
-      <p class="section-label">Soal pemanasan</p>
+      <p class="section-label">Tantangan Harian</p>
       <div class="warmup" id="warmup">
-        <div class="top"><strong>Soal Pemanasan</strong><span class="wtag" id="wuTag"></span></div>
+        <div class="top">
+          <span class="warmup-title">
+            <span class="warmup-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            Soal Pemanasan
+          </span>
+          <span class="wtag" id="wuTag"></span>
+        </div>
         <p class="q" id="wuQ"></p>
         <div class="row">
           <input id="wuIn" type="text" inputmode="decimal" placeholder="Jawabanmu" autocomplete="off" aria-label="Jawaban">
@@ -370,8 +1724,57 @@
         <p id="wuSol" hidden></p>
       </div>
 
+      <p class="section-label">Jelajahi Bagian</p>
+      <div class="bento-explore">
+        <a class="bento-tile" href="#Olimpiade" data-page="Olimpiade">
+          <span class="b-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </span>
+          <div>
+            <strong>Repositori Olimpiade</strong>
+            <span>5 cabang topik &amp; soal lomba</span>
+          </div>
+          <svg class="b-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="bento-tile" href="#kuliah" data-page="kuliah">
+          <span class="b-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </span>
+          <div>
+            <strong>Arsip Kuliah</strong>
+            <span>Buku, PPT, exercise &amp; ujian</span>
+          </div>
+          <svg class="b-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="bento-tile" href="#proyek" data-page="proyek">
+          <span class="b-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="m9 9 3 3-3 3m5 0h3"/></svg>
+          </span>
+          <div>
+            <strong>Proyek &amp; Karya</strong>
+            <span>Media edukasi &amp; aplikasi web</span>
+          </div>
+          <svg class="b-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="bento-tile" href="#cv" data-page="cv">
+          <span class="b-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8m8 4H8m2-8H8"/></svg>
+          </span>
+          <div>
+            <strong>Curriculum Vitae</strong>
+            <span>Pendidikan, pengalaman &amp; prestasi</span>
+          </div>
+          <svg class="b-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div>
+
+      <section id="bookmarkBox" hidden>
+        <p class="section-label">Daftar Bacaan Tersimpan</p>
+        <div class="cards recent" id="bookmarks"></div>
+      </section>
+
       <section id="recentBox" hidden>
-        <p class="section-label">Terbaru</p>
+        <p class="section-label">Terbaru Ditambahkan</p>
         <div class="cards recent" id="recent"></div>
       </section>
     </div>
@@ -379,18 +1782,77 @@
     <!-- Halaman 1: Olimpiade -->
     <div class="page" id="Olimpiade" hidden>
       <section class="block">
-        <h2>Buku Buku</h2>
-        <ul class="topics">
-          <li><a href="#teobil" data-page="teobil">Teori Bilangan</a></li>
-          <li><a href="#aljabar" data-page="aljabar">Aljabar</a></li>
-          <li><a href="#geo" data-page="geo">Geometri</a></li>
-          <li><a href="#kombin" data-page="kombin">Kombinatorika</a></li>
-          <li><a href="#problem-solving" data-page="problem-solving">Problem Solving</a></li>
+        <h2>Buku Buku Olimpiade</h2>
+        <p class="page-intro">Pilih bidang matematika olimpiade untuk melihat koleksi referensi buku dan diktat latihan.</p>
+        <ul class="topic-grid">
+          <li>
+            <a class="topic-card" href="#teobil" data-page="teobil" style="--tc: #0284c7;">
+              <span class="topic-badge" aria-hidden="true">&#8801;</span>
+              <span class="topic-info">
+                <strong>Teori Bilangan <svg class="topic-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></strong>
+                <span class="t-desc">Keterbagian, aritmetika modular, Fermat/Euler, dan persamaan Diophantine.</span>
+                <span class="topic-meta" data-topic-count="teobil">Lihat koleksi</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="topic-card" href="#aljabar" data-page="aljabar" style="--tc: #6366f1;">
+              <span class="topic-badge" aria-hidden="true">x&sup2;</span>
+              <span class="topic-info">
+                <strong>Aljabar <svg class="topic-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></strong>
+                <span class="t-desc">Polinomial, pertidaksamaan AM-GM/Cauchy, barisan, dan persamaan fungsional.</span>
+                <span class="topic-meta" data-topic-count="aljabar">Lihat koleksi</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="topic-card" href="#geo" data-page="geo" style="--tc: #0d9488;">
+              <span class="topic-badge" aria-hidden="true">&#9651;</span>
+              <span class="topic-info">
+                <strong>Geometri <svg class="topic-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></strong>
+                <span class="t-desc">Geometri Euclidean, lingkaran, kuasa titik, inversi, dan transformasi bidang.</span>
+                <span class="topic-meta" data-topic-count="geo">Lihat koleksi</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="topic-card" href="#kombin" data-page="kombin" style="--tc: #d97706;">
+              <span class="topic-badge" aria-hidden="true">&Sigma;</span>
+              <span class="topic-info">
+                <strong>Kombinatorika <svg class="topic-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></strong>
+                <span class="t-desc">Pencacahan, prinsip sarang merpati, teori graf, permainan, dan invarians.</span>
+                <span class="topic-meta" data-topic-count="kombin">Lihat koleksi</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="topic-card" href="#problem-solving" data-page="problem-solving" style="--tc: #db2777;">
+              <span class="topic-badge" aria-hidden="true">&#9733;</span>
+              <span class="topic-info">
+                <strong>Problem Solving <svg class="topic-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></strong>
+                <span class="t-desc">Heuristika Polya, strategi pembuktian, prinsip ekstremal, dan latihan campuran.</span>
+                <span class="topic-meta" data-topic-count="problem-solving">Lihat koleksi</span>
+              </span>
+            </a>
+          </li>
         </ul>
       </section>
       <section class="block">
         <h2>Soal Soal Lomba</h2>
-        <p>Tulis kumpulan soal lomba atau tautan arsipnya di sini.</p>
+        <p class="page-intro">Arsip paket soal kompetisi matematika dan pembahasannya yang dikelola melalui Panel Admin.</p>
+
+        <div class="lomba-filters" id="lombaFilters">
+          <span class="flabel" style="width:auto; margin-right:4px;">Jenjang</span>
+          <button class="chip" type="button" data-val="all" aria-pressed="true">Semua</button>
+          <button class="chip" type="button" data-val="sma" aria-pressed="false">SMA</button>
+          <button class="chip" type="button" data-val="smp" aria-pressed="false">SMP</button>
+          <button class="chip" type="button" data-val="mahasiswa" aria-pressed="false">Mahasiswa</button>
+          <button class="chip" type="button" data-val="umum" aria-pressed="false">Umum</button>
+        </div>
+
+        <p class="count" id="lombaCount" role="status"></p>
+        <ul class="lomba-grid" id="lombaList"></ul>
+        <p class="empty" id="lombaEmpty" hidden>Belum ada soal lomba untuk filter ini. Tambahkan melalui Panel Admin.</p>
       </section>
     </div>
 
@@ -399,8 +1861,7 @@
       <section class="block">
         <a class="back" href="#Olimpiade" data-page="Olimpiade">&larr; Kembali ke Olimpiade</a>
         <h2>Teori Bilangan</h2>
-        <ul class="books">
-        </ul>
+        <ul class="books"></ul>
       </section>
     </div>
 
@@ -409,9 +1870,7 @@
       <section class="block">
         <a class="back" href="#Olimpiade" data-page="Olimpiade">&larr; Kembali ke Olimpiade</a>
         <h2>Aljabar</h2>
-        <ul class="books">
-          <!-- Tambah buku lain: salin blok <li class="book-card">...</li> di atas -->
-        </ul>
+        <ul class="books"></ul>
       </section>
     </div>
 
@@ -420,9 +1879,7 @@
       <section class="block">
         <a class="back" href="#Olimpiade" data-page="Olimpiade">&larr; Kembali ke Olimpiade</a>
         <h2>Geometri</h2>
-        <ul class="books">
-          <!-- Tambah buku lain: salin blok <li class="book-card">...</li> di atas -->
-        </ul>
+        <ul class="books"></ul>
       </section>
     </div>
 
@@ -431,9 +1888,7 @@
       <section class="block">
         <a class="back" href="#Olimpiade" data-page="Olimpiade">&larr; Kembali ke Olimpiade</a>
         <h2>Kombinatorika</h2>
-        <ul class="books">
-          <!-- Tambah buku lain: salin blok <li class="book-card">...</li> di atas -->
-        </ul>
+        <ul class="books"></ul>
       </section>
     </div>
 
@@ -442,9 +1897,7 @@
       <section class="block">
         <a class="back" href="#Olimpiade" data-page="Olimpiade">&larr; Kembali ke Olimpiade</a>
         <h2>Problem Solving</h2>
-        <ul class="books">
-          <!-- Tambah buku lain: salin blok <li class="book-card">...</li> di atas -->
-        </ul>
+        <ul class="books"></ul>
       </section>
     </div>
 
@@ -452,7 +1905,7 @@
     <div class="page" id="kuliah" hidden>
       <section class="block">
         <h2>Kuliah</h2>
-        <p>Arsip buku, PPT, exercise, dan soal ujian. Pilih filter untuk mempersempit daftar.</p>
+        <p class="page-intro">Arsip buku, PPT, exercise, dan soal ujian. Pilih filter untuk mempersempit daftar.</p>
 
         <div class="filters" id="kuliahFilters">
           <div class="frow" data-group="sem">
@@ -475,13 +1928,7 @@
         </div>
 
         <p class="count" id="kuliahCount" role="status"></p>
-        <ul class="files" id="kuliahFiles">
-          <!-- Tambah file baru: salin satu blok <li class="file-card">...</li> lalu ubah:
-               data-sem   = 1, 2, 3, ... atau luar (untuk buku di luar jurusan)
-               data-jenis = buku | ppt | soal | exercise
-               teks cadangan + gambar sampul (cover/nama.jpg), judul, penulis, mata kuliah/bidang, link Drive
-               Baris file-cover dan file-author boleh dihapus jika tidak diperlukan. -->
-        </ul>
+        <ul class="files" id="kuliahFiles"></ul>
         <p class="empty" id="kuliahEmpty" hidden>Belum ada file untuk kombinasi filter ini.</p>
       </section>
     </div>
@@ -490,16 +1937,31 @@
     <div class="page" id="proyek" hidden>
       <section class="block">
         <h2>Proyek</h2>
+        <p class="page-intro">Karya dan eksplorasi di bidang media pembelajaran matematika serta pengembangan web.</p>
         <div class="cards">
           <div class="card">
-            <span class="ico" aria-hidden="true">&#127922;</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg>
+            </span>
             <strong>MATHZY</strong>
             <span class="d">Board game dadu edukatif berbasis kartu misi yang mengajak siswa mempelajari konsep statistika sambil bermain.</span>
+            <div class="card-tags">
+              <span class="card-tag">Media Edukasi</span>
+              <span class="card-tag">Statistika</span>
+              <span class="card-tag">Board Game</span>
+            </div>
           </div>
           <a class="card" href="#beranda" data-page="beranda">
-            <span class="ico" aria-hidden="true">&#127760;</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
             <strong>Website Pribadi (Koko's Homepage)</strong>
             <span class="d">Situs repositori buku olimpiade, arsip kuliah, dan soal latihan interaktif menggunakan HTML, CSS, JavaScript, dan Node.js.</span>
+            <div class="card-tags">
+              <span class="card-tag">HTML &amp; CSS</span>
+              <span class="card-tag">JavaScript</span>
+              <span class="card-tag">Node.js</span>
+            </div>
           </a>
         </div>
       </section>
@@ -513,170 +1975,181 @@
             <h2>Koko Ali Firdaus Alfaridzi</h2>
             <p class="cv-role">Mathematics undergraduate &amp; olympiad coach</p>
           </div>
-          <button class="cv-print" id="printCv" type="button">Simpan sebagai PDF</button>
+          <button class="cv-print" id="printCv" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span>Simpan sebagai PDF</span>
+          </button>
+          <ul class="cv-contact">
+            <li>Universitas Negeri Malang</li>
+            <li>Blitar, Jawa Timur</li>
+            <li><a href="tel:+6285850713892">+6285850713892</a></li>
+            <li><a href="mailto:kokoalifirdausa@gmail.com">kokoalifirdausa@gmail.com</a></li>
+            <li><a href="https://github.com/kokoalifirdausa" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
         </div>
-        <ul class="cv-contact">
-          <li>Universitas Negeri Malang</li>
-          <li>Blitar, Jawa Timur</li>
-          <li><a href="tel:+6285850713892">+6285850713892</a></li>
-          <li><a href="mailto:kokoalifirdausa@gmail.com">kokoalifirdausa@gmail.com</a></li>
-          <li><a href="https://github.com/kokoalifirdausa" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
 
         <h3 class="cv-sec">Tentang Saya</h3>
-        <p>Mahasiswa program studi Pendidikan Matematika di Universitas Negeri Malang. Memiliki pengalaman sebagai tutor olimpiade matematika, serta ketertarikan pada bidang olimpiade dan berniat untuk menyebarluaskannya.</p>
+        <p class="cv-summary">Mahasiswa program studi Pendidikan Matematika di Universitas Negeri Malang. Memiliki pengalaman sebagai tutor olimpiade matematika, serta ketertarikan pada bidang olimpiade dan berniat untuk menyebarluaskannya.</p>
 
         <h3 class="cv-sec">Pendidikan</h3>
-        <div class="cv-item">
-          <div class="cv-date">2024 &ndash; sekarang</div>
-          <div class="cv-body">
-            <strong>Universitas Negeri Malang</strong>
-            <span class="cv-sub">Prodi Pendidikan Matematika</span>
+        <div class="cv-timeline">
+          <div class="cv-item">
+            <div class="cv-date">2024 &ndash; sekarang</div>
+            <div class="cv-body">
+              <strong>Universitas Negeri Malang</strong>
+              <span class="cv-sub">Prodi Pendidikan Matematika</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2021 &ndash; 2024</div>
-          <div class="cv-body">
-            <strong>MA Abadiyah Pati</strong>
+          <div class="cv-item">
+            <div class="cv-date">2021 &ndash; 2024</div>
+            <div class="cv-body">
+              <strong>MA Abadiyah Pati</strong>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2018 &ndash; 2021</div>
-          <div class="cv-body">
-            <strong>MTsN 4 Blitar</strong>
+          <div class="cv-item">
+            <div class="cv-date">2018 &ndash; 2021</div>
+            <div class="cv-body">
+              <strong>MTsN 4 Blitar</strong>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2012 &ndash; 2018</div>
-          <div class="cv-body">
-            <strong>MI Nurul Ulum Gadungan</strong>
+          <div class="cv-item">
+            <div class="cv-date">2012 &ndash; 2018</div>
+            <div class="cv-body">
+              <strong>MI Nurul Ulum Gadungan</strong>
+            </div>
           </div>
         </div>
 
         <h3 class="cv-sec">Pengalaman</h3>
-        <div class="cv-item">
-          <div class="cv-date">2026</div>
-          <div class="cv-body">
-            <strong>Koordinator Tim Soal</strong>
-            <span class="cv-sub">OMVN SMA</span>
+        <div class="cv-timeline">
+          <div class="cv-item">
+            <div class="cv-date">2026</div>
+            <div class="cv-body">
+              <strong>Koordinator Tim Soal</strong>
+              <span class="cv-sub">OMVN SMA</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2025 &ndash; sekarang</div>
-          <div class="cv-body">
-            <strong>Tutor</strong>
-            <span class="cv-sub">Sains Sosial Akademi</span>
+          <div class="cv-item">
+            <div class="cv-date">2025 &ndash; sekarang</div>
+            <div class="cv-body">
+              <strong>Tutor</strong>
+              <span class="cv-sub">Sains Sosial Akademi</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2025</div>
-          <div class="cv-body">
-            <strong>Tim Soal</strong>
-            <span class="cv-sub">OMVN SMA</span>
+          <div class="cv-item">
+            <div class="cv-date">2025</div>
+            <div class="cv-body">
+              <strong>Tim Soal</strong>
+              <span class="cv-sub">OMVN SMA</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2022 &ndash; sekarang</div>
-          <div class="cv-body">
-            <strong>Tutor</strong>
-            <span class="cv-sub">Senyum Cerdas Nusantara</span>
+          <div class="cv-item">
+            <div class="cv-date">2022 &ndash; sekarang</div>
+            <div class="cv-body">
+              <strong>Tutor</strong>
+              <span class="cv-sub">Senyum Cerdas Nusantara</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2021</div>
-          <div class="cv-body">
-            <strong>Tim Pembina Olimpiade</strong>
-            <span class="cv-sub">MTsN 4 Blitar</span>
+          <div class="cv-item">
+            <div class="cv-date">2021</div>
+            <div class="cv-body">
+              <strong>Tim Pembina Olimpiade</strong>
+              <span class="cv-sub">MTsN 4 Blitar</span>
+            </div>
           </div>
         </div>
 
         <h3 class="cv-sec">Proyek</h3>
-        <div class="cv-item">
-          <div class="cv-date">&mdash;</div>
-          <div class="cv-body">
-            <strong>MATHZY</strong>
-            <span class="cv-sub">Board game dadu edukatif untuk belajar statistika</span>
-            <p>Permainan berbasis kartu misi yang mengajak siswa mempelajari konsep statistika sambil bermain.</p>
+        <div class="cv-timeline">
+          <div class="cv-item">
+            <div class="cv-date">&mdash;</div>
+            <div class="cv-body">
+              <strong>MATHZY</strong>
+              <span class="cv-sub">Board game dadu edukatif untuk belajar statistika</span>
+              <p>Permainan berbasis kartu misi yang mengajak siswa mempelajari konsep statistika sambil bermain.</p>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">&mdash;</div>
-          <div class="cv-body">
-            <strong>Website Pribadi (Koko's Homepage)</strong>
-            <span class="cv-sub">HTML, CSS, JavaScript</span>
-            <p>Situs berisi koleksi buku olimpiade, arsip kuliah, dan soal latihan interaktif.</p>
+          <div class="cv-item">
+            <div class="cv-date">&mdash;</div>
+            <div class="cv-body">
+              <strong>Website Pribadi (Koko's Homepage)</strong>
+              <span class="cv-sub">HTML, CSS, JavaScript</span>
+              <p>Situs berisi koleksi buku olimpiade, arsip kuliah, dan soal latihan interaktif.</p>
+            </div>
           </div>
         </div>
 
         <h3 class="cv-sec">Prestasi</h3>
-        <div class="cv-item">
-          <div class="cv-date">2026</div>
-          <div class="cv-body">
-            <strong>Juara 2</strong>
-            <span class="cv-sub">FMC UM</span>
+        <div class="cv-timeline">
+          <div class="cv-item">
+            <div class="cv-date">2026</div>
+            <div class="cv-body">
+              <strong>Juara 2</strong>
+              <span class="cv-sub">FMC UM</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2023</div>
-          <div class="cv-body">
-            <strong>Juara 1</strong>
-            <span class="cv-sub">Mathlicious IAIN Kudus</span>
+          <div class="cv-item">
+            <div class="cv-date">2023</div>
+            <div class="cv-body">
+              <strong>Juara 1</strong>
+              <span class="cv-sub">Mathlicious IAIN Kudus</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2023</div>
-          <div class="cv-body">
-            <strong>Medali Emas</strong>
-            <span class="cv-sub">Pekan Hari Ilmiah UNISMA</span>
+          <div class="cv-item">
+            <div class="cv-date">2023</div>
+            <div class="cv-body">
+              <strong>Medali Emas</strong>
+              <span class="cv-sub">Pekan Hari Ilmiah UNISMA</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2023</div>
-          <div class="cv-body">
-            <strong>Medali Perak</strong>
-            <span class="cv-sub">EMC (Eduversal Mathematics Competition)</span>
+          <div class="cv-item">
+            <div class="cv-date">2023</div>
+            <div class="cv-body">
+              <strong>Medali Perak</strong>
+              <span class="cv-sub">EMC (Eduversal Mathematics Competition)</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2022</div>
-          <div class="cv-body">
-            <strong>Juara 2</strong>
-            <span class="cv-sub">Festival Pendidikan Matematika UIN Salatiga</span>
+          <div class="cv-item">
+            <div class="cv-date">2022</div>
+            <div class="cv-body">
+              <strong>Juara 2</strong>
+              <span class="cv-sub">Festival Pendidikan Matematika UIN Salatiga</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2022</div>
-          <div class="cv-body">
-            <strong>Juara 2</strong>
-            <span class="cv-sub">COMMATH UIN Walisongo</span>
+          <div class="cv-item">
+            <div class="cv-date">2022</div>
+            <div class="cv-body">
+              <strong>Juara 2</strong>
+              <span class="cv-sub">COMMATH UIN Walisongo</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2022</div>
-          <div class="cv-body">
-            <strong>Juara 3</strong>
-            <span class="cv-sub">KOMET UIN Maliki</span>
+          <div class="cv-item">
+            <div class="cv-date">2022</div>
+            <div class="cv-body">
+              <strong>Juara 3</strong>
+              <span class="cv-sub">KOMET UIN Maliki</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2022</div>
-          <div class="cv-body">
-            <strong>Medali Perak</strong>
-            <span class="cv-sub">IKMC Junior</span>
+          <div class="cv-item">
+            <div class="cv-date">2022</div>
+            <div class="cv-body">
+              <strong>Medali Perak</strong>
+              <span class="cv-sub">IKMC Junior</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2022</div>
-          <div class="cv-body">
-            <strong>Honorable Mention</strong>
-            <span class="cv-sub">Kompetisi Sains Siswa Muslim Indonesia</span>
+          <div class="cv-item">
+            <div class="cv-date">2022</div>
+            <div class="cv-body">
+              <strong>Honorable Mention</strong>
+              <span class="cv-sub">Kompetisi Sains Siswa Muslim Indonesia</span>
+            </div>
           </div>
-        </div>
-        <div class="cv-item">
-          <div class="cv-date">2021</div>
-          <div class="cv-body">
-            <strong>Medali Perunggu</strong>
-            <span class="cv-sub">Pekan Hari Ilmiah UNISMA</span>
+          <div class="cv-item">
+            <div class="cv-date">2021</div>
+            <div class="cv-body">
+              <strong>Medali Perunggu</strong>
+              <span class="cv-sub">Pekan Hari Ilmiah UNISMA</span>
+            </div>
           </div>
         </div>
 
@@ -688,6 +2161,7 @@
         </ul>
       </section>
     </div>
+
     <!-- Kolom komentar Disqus (tampil di bawah isi setiap halaman, kecuali Beranda) -->
     <section class="comment">
       <h3>Komentar</h3>
@@ -770,7 +2244,7 @@
   if (pageIds.has(start.toLowerCase())) show(start);
   else loadDisqus();
 
-    // ----- Kuliah: filter semester + jenis file -----
+  // ----- Kuliah: filter semester + jenis file -----
   (function () {
     const bar = document.getElementById("kuliahFilters");
     const state = { sem: "all", jenis: "all" };
@@ -796,6 +2270,35 @@
     });
     document.getElementById("kuliahFiles").addEventListener("kuliah:updated", apply);
     apply();
+  })();
+
+  // ----- Olimpiade: filter jenjang Soal Soal Lomba -----
+  (function () {
+    const bar = document.getElementById("lombaFilters");
+    if (!bar) return;
+    let activeLevel = "all";
+    function applyLomba() {
+      const cards = [...document.querySelectorAll("#lombaList .lomba-card")];
+      let n = 0;
+      cards.forEach(c => {
+        const ok = activeLevel === "all" || c.dataset.level === activeLevel;
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      document.getElementById("lombaCount").textContent = cards.length
+        ? "Menampilkan " + n + " dari " + cards.length + " paket soal"
+        : "";
+      document.getElementById("lombaEmpty").hidden = n > 0;
+    }
+    bar.addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      activeLevel = btn.dataset.val;
+      bar.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === btn ? "true" : "false"));
+      applyLomba();
+    });
+    document.getElementById("lombaList").addEventListener("lomba:updated", applyLomba);
+    applyLomba();
   })();
 
   // ----- CV: simpan sebagai PDF lewat dialog cetak browser -----
@@ -878,6 +2381,16 @@
           href: c.querySelector(".btn-book").getAttribute("href")
         });
       });
+      document.querySelectorAll("#lombaList .lomba-card").forEach(c => {
+        const subEl = c.querySelector(".lomba-sub");
+        out.push({
+          title: c.querySelector(".lomba-title").textContent,
+          author: subEl ? subEl.textContent : "",
+          where: "Olimpiade · Soal Lomba · " + (c.dataset.levelLabel || ""),
+          pageId: "Olimpiade",
+          href: c.querySelector(".btn-book").getAttribute("href")
+        });
+      });
       document.querySelectorAll("#kuliahFiles .file-card").forEach(c => {
         out.push({
           title: c.querySelector(".file-title").textContent,
@@ -908,7 +2421,6 @@
       hits.forEach(it => {
         const li = document.createElement("li");
         const a = document.createElement("a");
-        // Link Drive masih placeholder -> arahkan ke halaman topiknya
         if (it.href.includes("GANTI")) { a.href = "#" + it.pageId; a.dataset.go = it.pageId; }
         else { a.href = it.href; a.target = "_blank"; a.rel = "noopener"; }
         const t = document.createElement("span"); t.className = "r-title"; t.textContent = it.title;
@@ -934,40 +2446,65 @@
     q.addEventListener("focus", () => { if (q.value) render(); });
   })();
 
+  // ----- Render rumus matematika (KaTeX) -----
+  function renderMath(el) {
+    if (!el) return;
+    if (typeof window.renderMathInElement === "function") {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ],
+        throwOnError: false
+      });
+    } else {
+      el.dataset.mathPending = "1";
+    }
+  }
+  window.addEventListener("load", () => {
+    document.querySelectorAll("[data-math-pending]").forEach(el => {
+      delete el.dataset.mathPending;
+      renderMath(el);
+    });
+  });
+
   // ----- Beranda: Soal Pemanasan harian -----
   (function () {
     const $ = id => document.getElementById(id);
     if (!$("warmup")) return;
-    // Tambah soal baru: salin satu baris {t, q, a, s}. a harus berupa angka.
-    const P = [
-      { t: "Teori Bilangan", q: "Berapa sisa pembagian 2¹⁰⁰ oleh 7?", a: 2,
-        s: "2³ = 8 ≡ 1 (mod 7). Karena 100 = 3·33 + 1, maka 2¹⁰⁰ ≡ (2³)³³ · 2 ≡ 2 (mod 7)." },
-      { t: "Teori Bilangan", q: "Berapa angka satuan dari 7²⁰²⁶?", a: 9,
-        s: "Angka satuan pangkat 7 berulang tiap 4: 7, 9, 3, 1. Karena 2026 ≡ 2 (mod 4), angka satuannya sama dengan 7² = 49, yaitu 9." },
-      { t: "Aljabar", q: "Jika x + 1/x = 3, berapa nilai x² + 1/x²?", a: 7,
-        s: "Kuadratkan: (x + 1/x)² = x² + 2 + 1/x² = 9, sehingga x² + 1/x² = 9 − 2 = 7." },
-      { t: "Aljabar", q: "Berapa jumlah semua bilangan bulat dari 1 sampai 100 yang habis dibagi 3?", a: 1683,
-        s: "Bilangannya 3, 6, ..., 99 (33 suku) = 3(1 + 2 + ... + 33) = 3 · 561 = 1683." },
-      { t: "Kombinatorika", q: "Berapa banyak susunan berbeda dari huruf-huruf pada kata MATEMATIKA?", a: 151200,
-        s: "Ada 10 huruf dengan M dua kali, A tiga kali, T dua kali. Banyak susunan = 10! / (2! · 3! · 2!) = 3.628.800 / 24 = 151.200." },
+    // Soal bawaan (cadangan jika belum ada soal dari Panel Admin)
+    const fallbackP = [
+      { t: "Teori Bilangan", q: "Berapa sisa pembagian $2^{100}$ oleh $7$?", a: 2,
+        s: "Karena $2^3 = 8 \\equiv 1 \\pmod{7}$ dan $100 = 3 \\cdot 33 + 1$, maka $2^{100} \\equiv (2^3)^{33} \\cdot 2 \\equiv 2 \\pmod{7}$." },
+      { t: "Teori Bilangan", q: "Berapa angka satuan dari $7^{2026}$?", a: 9,
+        s: "Angka satuan pangkat $7$ berulang setiap $4$ langkah: $7, 9, 3, 1$. Karena $2026 \\equiv 2 \\pmod{4}$, angka satuannya sama dengan $7^2 = 49$, yaitu $9$." },
+      { t: "Aljabar", q: "Jika $x + \\frac{1}{x} = 3$, berapa nilai $x^2 + \\frac{1}{x^2}$?", a: 7,
+        s: "Kuadratkan kedua ruas: $\\left(x + \\frac{1}{x}\\right)^2 = x^2 + 2 + \\frac{1}{x^2} = 9$, sehingga $x^2 + \\frac{1}{x^2} = 9 - 2 = 7$." },
+      { t: "Aljabar", q: "Berapa jumlah semua bilangan bulat dari $1$ sampai $100$ yang habis dibagi $3$?", a: 1683,
+        s: "Barisannya adalah $3, 6, \\dots, 99$ ($33$ suku). Jumlahnya $= 3(1 + 2 + \\dots + 33) = 3 \\cdot \\frac{33 \\cdot 34}{2} = 3 \\cdot 561 = 1683$." },
+      { t: "Kombinatorika", q: "Berapa banyak susunan berbeda dari huruf-huruf pada kata $\\text{MATEMATIKA}$?", a: 151200,
+        s: "Ada $10$ huruf dengan $\\text{M}$ ($2$), $\\text{A}$ ($3$), dan $\\text{T}$ ($2$). Banyak susunan $= \\frac{10!}{2! \\cdot 3! \\cdot 2!} = \\frac{3.628.800}{24} = 151.200$." },
       { t: "Kombinatorika", q: "Sepuluh orang saling bersalaman, setiap pasangan tepat satu kali. Berapa jabat tangan yang terjadi?", a: 45,
-        s: "Banyak pasangan = C(10, 2) = 10 · 9 / 2 = 45." },
-      { t: "Geometri", q: "Berapa jumlah besar sudut dalam segi-12 (dalam derajat)?", a: 1800,
-        s: "Jumlah sudut dalam segi-n = (n − 2) · 180° = 10 · 180° = 1800°." },
-      { t: "Geometri", q: "Berapa banyak diagonal pada segi-12?", a: 54,
-        s: "n(n − 3)/2 = 12 · 9 / 2 = 54." }
+        s: "Banyak pasangan $= \\binom{10}{2} = \\frac{10 \\cdot 9}{2} = 45$." },
+      { t: "Geometri", q: "Berapa jumlah besar sudut dalam segi-$12$ (dalam derajat)?", a: 1800,
+        s: "Jumlah sudut dalam segi-$n$ adalah $(n - 2) \\cdot 180^\\circ = 10 \\cdot 180^\\circ = 1800^\\circ$." },
+      { t: "Geometri", q: "Berapa banyak diagonal pada segi-$12$?", a: 54,
+        s: "Banyak diagonal $= \\frac{n(n - 3)}{2} = \\frac{12 \\cdot 9}{2} = 54$." }
     ];
-    // Soal berganti tiap hari (mengikuti tanggal lokal pengunjung)
+    let P = fallbackP;
     const today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
-    const base = today % P.length;
+    let base = today % P.length;
     let idx = base;
     const num = s => Number(s.replace(/[\s.]/g, "").replace(",", "."));
     const msg = (text, cls) => { const m = $("wuMsg"); m.textContent = text; m.className = cls || ""; };
 
     function load() {
       const p = P[idx];
-      $("wuTag").textContent = (idx === base ? "Hari ini" : "Latihan") + " · " + p.t;
+      $("wuTag").textContent = (idx === base ? "Hari ini" : "Latihan") + " · " + p.t + " (" + (idx + 1) + "/" + P.length + ")";
       $("wuQ").textContent = p.q;
+      renderMath($("wuQ"));
       $("wuIn").value = "";
       msg("");
       $("wuSol").hidden = true;
@@ -975,18 +2512,34 @@
     function check() {
       const v = $("wuIn").value.trim();
       if (!v) { msg("Tulis jawabanmu dulu.", "bad"); return; }
-      if (num(v) === P[idx].a) msg("Benar! 🎉 Jawabannya " + P[idx].a.toLocaleString("id-ID") + ".", "ok");
+      if (num(v) === P[idx].a) msg("Tepat sekali! Jawabannya " + P[idx].a.toLocaleString("id-ID") + ".", "ok");
       else msg("Belum tepat, coba lagi.", "bad");
     }
     $("wuCheck").addEventListener("click", check);
     $("wuIn").addEventListener("keydown", e => { if (e.key === "Enter") check(); });
     $("wuShow").addEventListener("click", () => {
       const p = P[idx];
-      $("wuSol").textContent = "Jawaban: " + p.a.toLocaleString("id-ID") + ". " + p.s;
+      $("wuSol").textContent = "Jawaban: " + p.a.toLocaleString("id-ID") + (p.s ? ". " + p.s : ".");
       $("wuSol").hidden = false;
+      renderMath($("wuSol"));
     });
     $("wuNext").addEventListener("click", () => { idx = (idx + 1) % P.length; load(); });
     load();
+
+    // Muat soal pemanasan dari server (jika ada yang ditambahkan lewat Panel Admin)
+    if (location.protocol.startsWith("http")) {
+      fetch("/api/warmups")
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => {
+          if (d && Array.isArray(d.warmups) && d.warmups.length) {
+            P = d.warmups.map(w => ({ t: w.topic, q: w.question, a: Number(w.answer), s: w.solution || "" }));
+            base = today % P.length;
+            idx = base;
+            load();
+          }
+        })
+        .catch(() => {});
+    }
   })();
 
   // ----- Beranda: Terbaru (3 materi terakhir dari Panel Admin) -----
@@ -995,41 +2548,146 @@
     return /^(https?:\/\/|uploads\/|cover\/)/i.test(s) ? s : "#";
   }
 
+  function makeRecentIcon(section) {
+    const span = document.createElement("span");
+    span.className = "card-icon";
+    span.setAttribute("aria-hidden", "true");
+    if (section === "olimpiade") {
+      span.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>';
+    } else if (section === "lomba") {
+      span.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8m-4-4v4m-5-9a5 5 0 0 1-5-5V4h5m10 8a5 5 0 0 0 5-5V4h-5m-10 0h10v5a5 5 0 0 1-10 0V4z"/></svg>';
+    } else {
+      span.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>';
+    }
+    return span;
+  }
+
   function renderRecent(items) {
     if (!Array.isArray(items) || !items.length) return;
     let arr = items.slice();
     if (arr.every(i => i.createdAt)) arr.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    else arr.reverse(); // tanpa tanggal: anggap yang terakhir ditambahkan adalah yang terbaru
+    else arr.reverse();
     arr = arr.slice(0, 3);
     const topicName = { teobil: "Teori Bilangan", aljabar: "Aljabar", geo: "Geometri", kombin: "Kombinatorika", "problem-solving": "Problem Solving" };
     const jenisName = { buku: "Buku", ppt: "PPT", soal: "Soal Ujian", exercise: "Exercise" };
+    const levelName = { smp: "SMP", sma: "SMA", mahasiswa: "Mahasiswa", umum: "Umum" };
     const list = document.getElementById("recent");
     list.textContent = "";
     arr.forEach(it => {
-      const olim = it.section === "olimpiade";
-      const where = olim ? "Olimpiade · " + (topicName[it.topic] || it.topic)
-                         : "Kuliah · " + (jenisName[it.jenis] || it.jenis);
+      const where = it.section === "olimpiade"
+        ? "Olimpiade · " + (topicName[it.topic] || it.topic)
+        : it.section === "lomba"
+        ? "Soal Lomba · " + (levelName[it.lombaLevel] || it.lombaLevel || "SMA") + (it.lombaYear ? " · " + it.lombaYear : "")
+        : "Kuliah · " + (jenisName[it.jenis] || it.jenis);
       const a = document.createElement("a");
       a.className = "card"; a.href = safeUrl(it.fileUrl); a.target = "_blank"; a.rel = "noopener";
-      const ico = document.createElement("span"); ico.className = "ico"; ico.textContent = olim ? "\uD83D\uDCDA" : "\uD83C\uDF93";
+      const ico = makeRecentIcon(it.section);
       const t = document.createElement("strong"); t.textContent = it.title;
       const d = document.createElement("span"); d.className = "d";
-      d.textContent = (it.author && it.author !== "-" ? it.author + " — " : "") + where;
+      const subText = it.section === "lomba" ? (it.subject || it.author) : it.author;
+      d.textContent = (subText && subText !== "-" ? subText + " — " : "") + where;
       a.append(ico, t, d);
       list.appendChild(a);
     });
     document.getElementById("recentBox").hidden = false;
   }
 
+  // ----- Bookmark / Daftar Bacaan (localStorage) -----
+  const BM_KEY = "koko_bookmarks";
+  let allDynamicItems = [];
+  function readBookmarks() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(BM_KEY) || "[]");
+      return Array.isArray(raw) ? raw.map(Number).filter(Number.isFinite) : [];
+    } catch (_) { return []; }
+  }
+  function saveBookmarks(ids) {
+    try { localStorage.setItem(BM_KEY, JSON.stringify(ids)); } catch (_) {}
+  }
+  function isBookmarked(id) { return readBookmarks().includes(Number(id)); }
+  function syncBookmarkButtons() {
+    const ids = new Set(readBookmarks());
+    document.querySelectorAll(".btn-bm[data-bm-id]").forEach(b => {
+      const on = ids.has(Number(b.dataset.bmId));
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.title = on ? "Hapus dari daftar tersimpan" : "Simpan ke daftar bacaan";
+      b.setAttribute("aria-label", b.title);
+    });
+  }
+  function renderBookmarks() {
+    const box = document.getElementById("bookmarkBox");
+    const list = document.getElementById("bookmarks");
+    if (!box || !list) return;
+    const ids = readBookmarks();
+    const saved = ids.map(id => allDynamicItems.find(it => it.id === id)).filter(Boolean);
+    list.textContent = "";
+    if (!saved.length) { box.hidden = true; return; }
+    const topicName = { teobil: "Teori Bilangan", aljabar: "Aljabar", geo: "Geometri", kombin: "Kombinatorika", "problem-solving": "Problem Solving" };
+    const jenisName = { buku: "Buku", ppt: "PPT", soal: "Soal Ujian", exercise: "Exercise" };
+    const levelName = { smp: "SMP", sma: "SMA", mahasiswa: "Mahasiswa", umum: "Umum" };
+    saved.forEach(it => {
+      const where = it.section === "olimpiade"
+        ? "Olimpiade · " + (topicName[it.topic] || it.topic)
+        : it.section === "lomba"
+        ? "Soal Lomba · " + (levelName[it.lombaLevel] || it.lombaLevel || "SMA")
+        : "Kuliah · " + (jenisName[it.jenis] || it.jenis);
+      const wrap = document.createElement("div");
+      wrap.className = "card bm-card";
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "bm-remove";
+      rm.dataset.bmRemove = String(it.id);
+      rm.setAttribute("aria-label", "Hapus bookmark " + it.title);
+      rm.textContent = "×";
+      const a = document.createElement("a");
+      a.href = safeUrl(it.fileUrl); a.target = "_blank"; a.rel = "noopener";
+      a.style.cssText = "text-decoration:none; color:inherit; display:flex; flex-direction:column; flex:1;";
+      const ico = makeRecentIcon(it.section);
+      const t = document.createElement("strong"); t.textContent = it.title;
+      const d = document.createElement("span"); d.className = "d";
+      const subText = it.section === "lomba" ? (it.subject || it.author) : it.author;
+      d.textContent = (subText && subText !== "-" ? subText + " — " : "") + where;
+      a.append(ico, t, d);
+      wrap.append(rm, a);
+      list.appendChild(wrap);
+    });
+    box.hidden = false;
+  }
+  function toggleBookmark(id) {
+    const numId = Number(id);
+    const ids = readBookmarks();
+    const next = ids.includes(numId) ? ids.filter(x => x !== numId) : [numId, ...ids];
+    saveBookmarks(next);
+    syncBookmarkButtons();
+    renderBookmarks();
+  }
+  document.addEventListener("click", e => {
+    const bm = e.target.closest(".btn-bm[data-bm-id]");
+    if (bm) return toggleBookmark(bm.dataset.bmId);
+    const rm = e.target.closest(".bm-remove[data-bm-remove]");
+    if (rm) return toggleBookmark(rm.dataset.bmRemove);
+  });
+  function bmBtnHtml(id) {
+    const on = isBookmarked(id);
+    const title = on ? "Hapus dari daftar tersimpan" : "Simpan ke daftar bacaan";
+    return `<button type="button" class="btn-bm" data-bm-id="${id}" aria-pressed="${on}" aria-label="${title}" title="${title}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3a2 2 0 0 0-2 2v16l8-4 8 4V5a2 2 0 0 0-2-2H6z"/></svg></button>`;
+  }
+
   // ----- Muat materi dinamis dari Panel Admin (/api/items) -----
   (async function loadDynamicItems() {
+    if (!location.protocol.startsWith("http")) return;
     try {
       const res = await fetch('/api/items');
       if (!res.ok) return;
       const { items } = await res.json();
-      renderRecent(items);
+      allDynamicItems = Array.isArray(items) ? items : [];
+      renderRecent(allDynamicItems);
+      renderBookmarks();
       const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const jenisLabel = { buku: 'Buku', ppt: 'PPT', soal: 'Soal Ujian', exercise: 'Exercise' };
+      const levelLabel = { smp: 'SMP', sma: 'SMA', mahasiswa: 'Mahasiswa', umum: 'Umum' };
+      const levelColor = { smp: '#0d9488', sma: '#0284c7', mahasiswa: '#6366f1', umum: '#d97706' };
+      const topicCounts = {};
 
       items.forEach(it => {
         const href = safeUrl(it.fileUrl);
@@ -1037,6 +2695,7 @@
         if (it.section === 'olimpiade') {
           const ul = document.querySelector(`#${it.topic} .books`);
           if (!ul) return;
+          topicCounts[it.topic] = (topicCounts[it.topic] || 0) + 1;
           const li = document.createElement('li');
           li.className = 'book-card';
           li.innerHTML = `
@@ -1047,7 +2706,44 @@
             <div class="book-body">
               <span class="book-title">${esc(it.title)}</span>
               <span class="book-author">${esc(it.author)}</span>
-              <a class="btn-book" href="${esc(href)}" target="_blank" rel="noopener">Lihat</a>
+              <div class="card-actions">
+                <a class="btn-book" href="${esc(href)}" target="_blank" rel="noopener">Lihat</a>
+                ${bmBtnHtml(it.id)}
+              </div>
+            </div>
+          `;
+          ul.appendChild(li);
+        } else if (it.section === 'lomba') {
+          const ul = document.getElementById('lombaList');
+          if (!ul) return;
+          const lvl = it.lombaLevel || 'sma';
+          const lvlText = levelLabel[lvl] || lvl;
+          const solHref = it.solutionUrl ? safeUrl(it.solutionUrl) : '#';
+          const subParts = [it.subject, it.author].filter(x => x && x !== '-');
+          const li = document.createElement('li');
+          li.className = 'lomba-card';
+          li.dataset.level = lvl;
+          li.dataset.levelLabel = lvlText;
+          li.style.setProperty('--lc', levelColor[lvl] || '#0284c7');
+          li.innerHTML = `
+            <div class="lomba-top">
+              <div class="lomba-emblem">
+                ${esc(it.badge)}
+                ${coverSrc && coverSrc !== '#' ? `<img src="${esc(coverSrc)}" alt="Sampul ${esc(it.title)}" loading="lazy" onerror="this.remove()">` : ''}
+              </div>
+              <div class="lomba-head">
+                <div class="lomba-badges">
+                  <span class="lomba-pill lvl">${esc(lvlText)}</span>
+                  ${it.lombaYear ? `<span class="lomba-pill yr">${esc(it.lombaYear)}</span>` : ''}
+                </div>
+                <span class="lomba-title">${esc(it.title)}</span>
+                ${subParts.length ? `<span class="lomba-sub">${esc(subParts.join(' · '))}</span>` : ''}
+              </div>
+            </div>
+            <div class="lomba-actions">
+              <a class="btn-book" href="${esc(href)}" target="_blank" rel="noopener">Buka Soal</a>
+              ${solHref !== '#' ? `<a class="btn-sol" href="${esc(solHref)}" target="_blank" rel="noopener">Pembahasan</a>` : ''}
+              ${bmBtnHtml(it.id)}
             </div>
           `;
           ul.appendChild(li);
@@ -1071,15 +2767,25 @@
             <span class="file-title">${esc(it.title)}</span>
             <span class="file-author">${esc(it.author || '-')}</span>
             <span class="file-sub">${esc(it.subject)}</span>
-            <a class="btn-book" href="${esc(href)}" target="_blank" rel="noopener">Buka</a>
+            <div class="card-actions">
+              <a class="btn-book" href="${esc(href)}" target="_blank" rel="noopener">Buka</a>
+              ${bmBtnHtml(it.id)}
+            </div>
           `;
           ul.appendChild(li);
         }
       });
 
-      // Perbarui daftar dan hitungan filter di halaman Kuliah
+      document.querySelectorAll('[data-topic-count]').forEach(el => {
+        const n = topicCounts[el.dataset.topicCount] || 0;
+        if (n > 0) el.textContent = `${n} buku tersedia`;
+      });
+
+      // Perbarui daftar dan hitungan filter di halaman Kuliah & Soal Lomba
       const kuliahFiles = document.getElementById('kuliahFiles');
       if (kuliahFiles) kuliahFiles.dispatchEvent(new Event('kuliah:updated'));
+      const lombaList = document.getElementById('lombaList');
+      if (lombaList) lombaList.dispatchEvent(new Event('lomba:updated'));
     } catch (e) {
       console.error('Gagal memuat materi dinamis:', e);
     }
